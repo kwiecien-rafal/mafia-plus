@@ -3,9 +3,8 @@ import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import SectionRail from "../components/SectionRail.astro";
 import CharacterCard from "../components/CharacterCard.astro";
-import CharacterRow from "../components/CharacterRow.astro";
 import RuleCard from "../components/RuleCard.astro";
-import SearchBar from "../components/SearchBar.astro";
+import SiteSearch from "../components/SiteSearch.astro";
 import T from "../components/T.astro";
 import {
   characters,
@@ -29,13 +28,10 @@ import {
   sectionNav,
   type LineupItem,
 } from "../data/content";
-import { edgeCaseHaystack } from "../data/search";
 
 const charById = new Map(characters.map((c) => [c.id, c] as const));
 const ruleById = new Map(ruleSections.map((s) => [s.id, s] as const));
 
-// One ordering for both projections: the faction grids and the flat row list
-// in the mobile search overlay.
 const rosterByFaction = factionOrder.map((f) => ({
   faction: f,
   members: characters.filter((c) => c.faction === f).sort(compareByCard),
@@ -70,6 +66,7 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
 <Layout seo={ui.seo.home}>
   <Header>
     <SectionRail slot="rail" sections={sectionNav} />
+    <SiteSearch slot="search" />
   </Header>
 
   <!-- Fixed slice stage: overlays the hero wordmark at rest, then splits it
@@ -127,53 +124,47 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
       </p>
     </section>
 
+    <p class="search-empty" data-search-no-results hidden>
+      <T text={ui.search.noResults} />
+      <span class="search-empty-q" data-search-query></span>
+    </p>
+
     <!-- ── Characters ───────────────────────────────────────── -->
     <section
       id="characters"
       data-header-collapse-at
-      data-search-scope="characters"
+      data-search-section
       class="py-12"
     >
       <h2 class="heading-plate font-display text-3xl text-bone sm:text-4xl">
         <T text={ui.nav.characters} />
       </h2>
 
-      <SearchBar
-        placeholder={ui.search.charactersPlaceholder}
-        total={characters.length}
-      >
-        <ul slot="results" class="srow-list">
-          {rosterByFaction
-            .flatMap((g) => g.members)
-            .map((c) => (
-              <CharacterRow character={c} />
-            ))}
-        </ul>
-      </SearchBar>
-
-      {
-        rosterByFaction.map(({ faction: f, members }, i) => (
-          <div class={i === 0 ? "mt-5" : "mt-12"} data-search-group>
-            <h3
-              class={`heading-plate mb-5 font-display text-2xl ${factions[f].style.text}`}
-            >
-              <>
-                <T text={factions[f].name}/>
-                <span class="mr-1"> {factions[f].suit}</span>
-              </>
-            </h3>
-            <div class="mx-auto grid max-w-[85%] grid-cols-1 gap-4 min-[30rem]:max-w-none min-[30rem]:grid-cols-2 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
-              {members.map((c) => (
-                <CharacterCard character={c} />
-              ))}
+      <div class="mt-5 flex flex-col gap-12">
+        {
+          rosterByFaction.map(({ faction: f, members }) => (
+            <div data-search-group>
+              <h3
+                class={`heading-plate mb-5 font-display text-2xl ${factions[f].style.text}`}
+              >
+                <>
+                  <T text={factions[f].name}/>
+                  <span class="mr-1"> {factions[f].suit}</span>
+                </>
+              </h3>
+              <div class="mx-auto grid max-w-[85%] grid-cols-1 gap-4 min-[30rem]:max-w-none min-[30rem]:grid-cols-2 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
+                {members.map((c) => (
+                  <CharacterCard character={c} />
+                ))}
+              </div>
             </div>
-          </div>
-        ))
-      }
+          ))
+        }
+      </div>
     </section>
 
     <!-- ── Rules ────────────────────────────────────────────── -->
-    <section id="rules" class="py-12">
+    <section id="rules" data-search-section class="py-12">
       <h2 class="heading-plate font-display text-3xl text-bone sm:text-4xl">
         <T text={ui.nav.rules} />
       </h2>
@@ -189,6 +180,7 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
 
           <div
             data-rules-card
+            data-search-item
             class="rounded-2xl border border-white/10 bg-ink-card/75 p-6 backdrop-blur-md"
           >
             <h3 class="font-display text-xl text-gold">
@@ -212,6 +204,7 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
           
           <div
             data-rules-card
+            data-search-item
             class="rounded-2xl border border-white/10 bg-ink-card/75 p-6 backdrop-blur-md"
           >
             <h3 class="font-display text-xl text-gold">
@@ -239,6 +232,7 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
 
           <div
             data-rules-card
+            data-search-item
             class="rounded-2xl border border-white/10 bg-ink-card/75 p-6 backdrop-blur-md"
           >
             <h3 class="font-display text-xl text-gold">
@@ -293,16 +287,20 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
         };
 
         layout();
+        document.addEventListener("search-change", layout);
         let frame: number;
         window.addEventListener("resize", () => {
           cancelAnimationFrame(frame);
-          frame = requestAnimationFrame(layout);
+          frame = requestAnimationFrame(() => {
+            layout();
+            document.dispatchEvent(new Event("rules-relayout"));
+          });
         });
       }
     </script>
 
     <!-- ── Example sets ──────────────────────────────────────── -->
-    <section id="setup" class="py-12">
+    <section id="setup" data-search-section class="py-12">
       <h2 class="heading-plate font-display text-3xl text-bone sm:text-4xl">
         <T text={ui.nav.setup} />
       </h2>
@@ -334,7 +332,7 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
           <tbody id="example-sets-rows" class="divide-y divide-white/5">
             {
               exampleSets.map((set, i) => (
-                <tr class={`align-top ${i >= 7 ? "example-row--extra" : ""}`}>
+                <tr class={`align-top ${i >= 7 ? "example-row--extra" : ""}`} data-search-item>
                   <td class="example-col-players px-4 py-4 font-display text-bone">
                     <span class="example-players-num">{set.players}</span>
                     <T
@@ -349,7 +347,7 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
                   </td>
                   {factionOrder.map((f) => (
                     <td class="example-cell-faction px-4 py-4">
-                      <span class={`example-cell-label ${factions[f].style.text}`}>
+                      <span class={`example-cell-label ${factions[f].style.text}`} data-search-skip>
                         <T text={factions[f].name} /> {factions[f].suit} 
                       </span>
                       <ul class="space-y-1 text-bone/85">
@@ -427,32 +425,10 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
     </section>
 
     <!-- ── Edge cases ───────────────────────────────────────── -->
-    <section id="edge-cases" data-search-scope="edge-cases" class="py-12">
+    <section id="edge-cases" data-search-section class="py-12">
       <h2 class="heading-plate font-display text-3xl text-bone sm:text-4xl">
         <T text={ui.nav.edgeCases} />
       </h2>
-
-      <SearchBar
-        placeholder={ui.search.edgeCasesPlaceholder}
-        total={edgeCases.length}
-      >
-        <ul slot="results" class="srow-list">
-          {edgeCases.map((qa) => (
-            <li
-              class="srow srow--qa"
-              data-search-item
-              data-search={edgeCaseHaystack(qa, charById)}
-              data-chars={qa.characters?.join(" ")}
-            >
-              <p class="srow-q">
-                <span class="text-gold">?</span>
-                <T text={qa.q} />
-              </p>
-              <p class="srow-a"><T text={qa.a} /></p>
-            </li>
-          ))}
-        </ul>
-      </SearchBar>
 
       <div class="mt-4 grid gap-4 md:grid-cols-2">
         {
@@ -460,12 +436,11 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
             <div
               class="rounded-xl border border-white/10 bg-ink-card/75 p-4 backdrop-blur-md"
               data-search-item
-              data-search={edgeCaseHaystack(qa, charById)}
               data-chars={qa.characters?.join(" ")}
             >
               <p class="flex items-start gap-3 text-[0.95rem] font-medium text-bone/90">
                 <>
-                  <span class="text-gold">?</span>
+                  <span class="text-gold" data-search-skip>?</span>
                   <T text={qa.q} />
                 </>
               </p>

@@ -75,18 +75,21 @@ exampleSets:
     pl: Pokaż mniej
     en: Show fewer
 search:
-  charactersPlaceholder:
-    pl: "Szukaj: nazwa, karta, umiejętność…"
-    en: "Search: name, card, ability…"
-  edgeCasesPlaceholder:
-    pl: "Szukaj: postać, sytuacja…"
-    en: "Search: character, situation…"
+  label:
+    pl: Szukaj
+    en: Search
+  placeholder:
+    pl: Szukaj…
+    en: Search…
+  close:
+    pl: Zamknij wyszukiwanie
+    en: Close search
   clear:
     pl: Wyczyść wyszukiwanie
     en: Clear search
-  cancel:
-    pl: Anuluj
-    en: Cancel
+  removeFilter:
+    pl: Usuń filtr
+    en: Remove filter
   noResults:
     pl: "Brak wyników dla:"
     en: "No results for:"

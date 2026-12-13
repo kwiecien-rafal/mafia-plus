@@ -14,7 +14,7 @@ const { sections } = Astro.props;
 <nav
   data-section-rail
   aria-label="On this page"
-  class="section-rail flex items-center gap-x-5 py-1.5 sm:gap-x-6"
+  class="section-rail flex min-w-0 flex-1 items-center gap-x-5 py-1.5 sm:gap-x-6"
 >
   {
     sections.map((s) => (
@@ -62,14 +62,15 @@ const { sections } = Astro.props;
     // header — deterministic and reversible on up-scroll.
     const spy = () => {
       const line = header.offsetHeight + 8;
+      const shown = sections.filter((sec) => !sec.hasAttribute("data-search-empty"));
       let current: string | null = null;
-      for (const sec of sections) {
+      for (const sec of shown) {
         if (sec.getBoundingClientRect().top <= line) current = sec.id;
       }
       // At the foot of the page the last section can sit entirely above the
       // line; pin it so the final entry still reads as active.
       if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) {
-        current = sections[sections.length - 1]?.id ?? current;
+        current = shown[shown.length - 1]?.id ?? current;
       }
       setActive(current);
     };
@@ -88,6 +89,7 @@ const { sections } = Astro.props;
     spy();
     updateFade();
     window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("search-change", spy);
     window.addEventListener("resize", () => {
       syncOffset();
       spy();

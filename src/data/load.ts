@@ -198,10 +198,11 @@ export interface UiFile {
   headings: Record<"abilityKinds" | "checking" | "glossary" | "closingNotes", Bilingual>;
   exampleSets: { showMore: Bilingual; showLess: Bilingual };
   search: {
-    charactersPlaceholder: Bilingual;
-    edgeCasesPlaceholder: Bilingual;
+    label: Bilingual;
+    placeholder: Bilingual;
+    close: Bilingual;
     clear: Bilingual;
-    cancel: Bilingual;
+    removeFilter: Bilingual;
     noResults: Bilingual;
     edgeCasesLink: Bilingual;
   };
