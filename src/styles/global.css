@@ -890,7 +890,7 @@ html[data-search] .search-clear { display: inline-flex; }
 [data-search-group][hidden] { display: none !important; }
 
 [data-search-section][data-search-empty] { padding-block: 0; }
-[data-search-section][data-search-empty] > * { display: none; }
+[data-search-section][data-search-empty] > * { display: none !important; }
 
 html[data-search] .hero {
   position: absolute;
