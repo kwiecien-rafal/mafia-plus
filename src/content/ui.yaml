@@ -75,24 +75,42 @@ exampleSets:
     pl: Pokaż mniej
     en: Show fewer
 search:
-  charactersPlaceholder:
-    pl: "Szukaj: nazwa, karta, umiejętność…"
-    en: "Search: name, card, ability…"
-  edgeCasesPlaceholder:
-    pl: "Szukaj: postać, sytuacja…"
-    en: "Search: character, situation…"
+  label:
+    pl: Szukaj
+    en: Search
+  placeholder:
+    pl: Szukaj…
+    en: Search…
+  close:
+    pl: Zamknij wyszukiwanie
+    en: Close search
   clear:
     pl: Wyczyść wyszukiwanie
     en: Clear search
-  cancel:
-    pl: Anuluj
-    en: Cancel
   noResults:
     pl: "Brak wyników dla:"
     en: "No results for:"
-  edgeCasesLink:
-    pl: Skrajne scenariusze
-    en: Edge cases
+edgeCases:
+  cardLink:
+    pl:
+      one: Ta umiejętność ma {count} Skrajny Scenariusz
+      few: Ta umiejętność ma {count} Skrajne Scenariusze
+      many: Ta umiejętność ma {count} Skrajnych Scenariuszy
+    en:
+      one: This ability has {count} Edge Case
+      other: This ability has {count} Edge Cases
+  filterLabel:
+    pl: Filtruj według postaci
+    en: Filter by character
+  all:
+    pl: Wszystkie
+    en: All
+  shownOf:
+    pl: z
+    en: of
+  noMatches:
+    pl: Żaden ze scenariuszy dla wybranych postaci nie pasuje do wyszukiwania.
+    en: None of the edge cases for the selected characters match the search.
 footer:
   pl: Hobbystyczny projekt. Autorska wersja Mafii rozwijana z przyjaciółmi przez lata.
   en: A hobby project. Homemade take on Mafia, refined with friends over the years.

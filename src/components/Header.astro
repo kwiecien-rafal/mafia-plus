@@ -79,8 +79,9 @@ const hasRail = Astro.slots.has("rail");
   {
     hasRail && (
       <div class="border-t border-white/10">
-        <div class="mx-auto max-w-6xl px-4">
+        <div class="relative mx-auto flex max-w-6xl items-center gap-4 px-4">
           <slot name="rail" />
+          <slot name="search" />
         </div>
       </div>
     )
@@ -124,7 +125,9 @@ const hasRail = Astro.slots.has("rail");
 
     const update = () => {
       const y = Math.max(window.scrollY, 0);
-      if (y <= activationY()) {
+      if (document.documentElement.hasAttribute("data-search")) {
+        setCondensed(true);
+      } else if (y <= activationY()) {
         setCondensed(false); // full header stays put before the trigger point
       } else if (Math.abs(y - lastY) > JITTER) {
         setCondensed(y > lastY);
@@ -148,6 +151,10 @@ const hasRail = Astro.slots.has("rail");
     window.addEventListener("resize", () => {
       measure();
       update();
+    });
+    new MutationObserver(update).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-search"],
     });
   }
 </script>

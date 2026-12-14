@@ -1,0 +1,57 @@
+---
+import T from "./T.astro";
+import { ui } from "../data/content";
+---
+
+<div class="site-search" role="search" data-site-search>
+  <button type="button" class="search-toggle" data-search-toggle>
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle>
+      <path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+    <span class="sr-only"><T text={ui.search.label} /></span>
+  </button>
+
+  <div class="search-bar">
+    <button type="button" class="search-back" data-search-close>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="M19 12H5M11 18l-6-6 6-6"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"></path>
+      </svg>
+      <span class="sr-only"><T text={ui.search.close} /></span>
+    </button>
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle>
+      <path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+    <label for="site-search-input" class="sr-only"><T text={ui.search.label} /></label>
+    <input
+      id="site-search-input"
+      class="search-input"
+      type="search"
+      enterkeyhint="search"
+      autocomplete="off"
+      autocapitalize="off"
+      autocorrect="off"
+      spellcheck="false"
+      data-search-input
+      data-ph-pl={ui.search.placeholder.pl}
+      data-ph-en={ui.search.placeholder.en}
+    />
+    <span class="search-count" data-search-count aria-live="polite"></span>
+    <button type="button" class="search-clear" data-search-clear>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+      </svg>
+      <span class="sr-only"><T text={ui.search.clear} /></span>
+    </button>
+  </div>
+</div>
+
+<script>
+  import "../scripts/search/controller";
+</script>

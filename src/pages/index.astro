@@ -3,15 +3,15 @@ import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import SectionRail from "../components/SectionRail.astro";
 import CharacterCard from "../components/CharacterCard.astro";
-import CharacterRow from "../components/CharacterRow.astro";
 import RuleCard from "../components/RuleCard.astro";
-import SearchBar from "../components/SearchBar.astro";
+import SiteSearch from "../components/SiteSearch.astro";
 import T from "../components/T.astro";
 import {
   characters,
   factions,
   factionOrder,
   abilityTypeLabels,
+  cardSuit,
   compareByCard,
   type Bilingual,
 } from "../data/characters";
@@ -29,17 +29,18 @@ import {
   sectionNav,
   type LineupItem,
 } from "../data/content";
-import { edgeCaseHaystack } from "../data/search";
 
 const charById = new Map(characters.map((c) => [c.id, c] as const));
 const ruleById = new Map(ruleSections.map((s) => [s.id, s] as const));
 
-// One ordering for both projections: the faction grids and the flat row list
-// in the mobile search overlay.
 const rosterByFaction = factionOrder.map((f) => ({
   faction: f,
   members: characters.filter((c) => c.faction === f).sort(compareByCard),
 }));
+
+const edgeCaseCharacters = rosterByFaction
+  .flatMap(({ members }) => members)
+  .filter((c) => edgeCases.some((e) => e.characters?.includes(c.id)));
 
 function nm(id: string, lang: "pl" | "en") {
   return charById.get(id)?.name[lang] ?? id;
@@ -70,6 +71,7 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
 <Layout seo={ui.seo.home}>
   <Header>
     <SectionRail slot="rail" sections={sectionNav} />
+    <SiteSearch slot="search" />
   </Header>
 
   <!-- Fixed slice stage: overlays the hero wordmark at rest, then splits it
@@ -114,7 +116,7 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
 
   <main id="top" class="relative z-10 mx-auto max-w-6xl px-4">
     <!-- ── Hero ─────────────────────────────────────────────── -->
-    <section class="flex flex-col items-center py-20 text-center sm:py-28">
+    <section class="hero flex flex-col items-center py-20 text-center sm:py-28">
       <h1>
         <span class="sr-only">Mafia+</span>
         <span
@@ -127,53 +129,47 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
       </p>
     </section>
 
+    <p class="search-empty" data-search-no-results hidden>
+      <T text={ui.search.noResults} />{" "}
+      <span class="search-empty-q" data-search-query></span>
+    </p>
+
     <!-- ── Characters ───────────────────────────────────────── -->
     <section
       id="characters"
       data-header-collapse-at
-      data-search-scope="characters"
+      data-search-section
       class="py-12"
     >
       <h2 class="heading-plate font-display text-3xl text-bone sm:text-4xl">
         <T text={ui.nav.characters} />
       </h2>
 
-      <SearchBar
-        placeholder={ui.search.charactersPlaceholder}
-        total={characters.length}
-      >
-        <ul slot="results" class="srow-list">
-          {rosterByFaction
-            .flatMap((g) => g.members)
-            .map((c) => (
-              <CharacterRow character={c} />
-            ))}
-        </ul>
-      </SearchBar>
-
-      {
-        rosterByFaction.map(({ faction: f, members }, i) => (
-          <div class={i === 0 ? "mt-5" : "mt-12"} data-search-group>
-            <h3
-              class={`heading-plate mb-5 font-display text-2xl ${factions[f].style.text}`}
-            >
-              <>
-                <T text={factions[f].name}/>
-                <span class="mr-1"> {factions[f].suit}</span>
-              </>
-            </h3>
-            <div class="mx-auto grid max-w-[85%] grid-cols-1 gap-4 min-[30rem]:max-w-none min-[30rem]:grid-cols-2 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
-              {members.map((c) => (
-                <CharacterCard character={c} />
-              ))}
+      <div class="mt-5 flex flex-col gap-12">
+        {
+          rosterByFaction.map(({ faction: f, members }) => (
+            <div data-search-group>
+              <h3
+                class={`heading-plate mb-5 font-display text-2xl ${factions[f].style.text}`}
+              >
+                <>
+                  <T text={factions[f].name}/>
+                  <span class="mr-1"> {factions[f].suit}</span>
+                </>
+              </h3>
+              <div class="mx-auto grid max-w-[85%] grid-cols-1 gap-4 min-[30rem]:max-w-none min-[30rem]:grid-cols-2 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
+                {members.map((c) => (
+                  <CharacterCard character={c} />
+                ))}
+              </div>
             </div>
-          </div>
-        ))
-      }
+          ))
+        }
+      </div>
     </section>
 
     <!-- ── Rules ────────────────────────────────────────────── -->
-    <section id="rules" class="py-12">
+    <section id="rules" data-search-section class="py-12">
       <h2 class="heading-plate font-display text-3xl text-bone sm:text-4xl">
         <T text={ui.nav.rules} />
       </h2>
@@ -189,6 +185,7 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
 
           <div
             data-rules-card
+            data-search-item
             class="rounded-2xl border border-white/10 bg-ink-card/75 p-6 backdrop-blur-md"
           >
             <h3 class="font-display text-xl text-gold">
@@ -212,6 +209,7 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
           
           <div
             data-rules-card
+            data-search-item
             class="rounded-2xl border border-white/10 bg-ink-card/75 p-6 backdrop-blur-md"
           >
             <h3 class="font-display text-xl text-gold">
@@ -239,6 +237,7 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
 
           <div
             data-rules-card
+            data-search-item
             class="rounded-2xl border border-white/10 bg-ink-card/75 p-6 backdrop-blur-md"
           >
             <h3 class="font-display text-xl text-gold">
@@ -277,10 +276,14 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
           ...masonry.querySelectorAll<HTMLElement>("[data-rules-card]"),
         ];
         const isWide = () => window.matchMedia("(min-width: 1024px)").matches;
+        let packedWide = false;
 
         const layout = () => {
+          const wide = isWide();
+          if (!wide && !packedWide) return;
+          packedWide = wide;
           cards.forEach((card) => card.remove());
-          if (!isWide()) {
+          if (!wide) {
             cards.forEach((card) => cols[0].appendChild(card));
             return;
           }
@@ -293,8 +296,12 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
         };
 
         layout();
+        document.addEventListener("search-change", layout);
         let frame: number;
+        let packedWidth = window.innerWidth;
         window.addEventListener("resize", () => {
+          if (window.innerWidth === packedWidth) return;
+          packedWidth = window.innerWidth;
           cancelAnimationFrame(frame);
           frame = requestAnimationFrame(layout);
         });
@@ -302,7 +309,7 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
     </script>
 
     <!-- ── Example sets ──────────────────────────────────────── -->
-    <section id="setup" class="py-12">
+    <section id="setup" data-search-section class="py-12">
       <h2 class="heading-plate font-display text-3xl text-bone sm:text-4xl">
         <T text={ui.nav.setup} />
       </h2>
@@ -334,7 +341,7 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
           <tbody id="example-sets-rows" class="divide-y divide-white/5">
             {
               exampleSets.map((set, i) => (
-                <tr class={`align-top ${i >= 7 ? "example-row--extra" : ""}`}>
+                <tr class={`align-top ${i >= 7 ? "example-row--extra" : ""}`} data-search-item>
                   <td class="example-col-players px-4 py-4 font-display text-bone">
                     <span class="example-players-num">{set.players}</span>
                     <T
@@ -349,7 +356,7 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
                   </td>
                   {factionOrder.map((f) => (
                     <td class="example-cell-faction px-4 py-4">
-                      <span class={`example-cell-label ${factions[f].style.text}`}>
+                      <span class={`example-cell-label ${factions[f].style.text}`} data-search-skip>
                         <T text={factions[f].name} /> {factions[f].suit} 
                       </span>
                       <ul class="space-y-1 text-bone/85">
@@ -427,32 +434,40 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
     </section>
 
     <!-- ── Edge cases ───────────────────────────────────────── -->
-    <section id="edge-cases" data-search-scope="edge-cases" class="py-12">
-      <h2 class="heading-plate font-display text-3xl text-bone sm:text-4xl">
-        <T text={ui.nav.edgeCases} />
-      </h2>
+    <section id="edge-cases" data-search-section class="py-12">
+      <div class="flex items-center justify-between gap-4">
+        <h2 class="heading-plate font-display text-3xl text-bone sm:text-4xl">
+          <T text={ui.nav.edgeCases} />
+        </h2>
+        <p class="edge-filter-status" data-edge-status aria-live="polite" hidden>
+          <span data-edge-shown></span> <T text={ui.edgeCases.shownOf} /> {edgeCases.length}
+        </p>
+      </div>
 
-      <SearchBar
-        placeholder={ui.search.edgeCasesPlaceholder}
-        total={edgeCases.length}
-      >
-        <ul slot="results" class="srow-list">
-          {edgeCases.map((qa) => (
-            <li
-              class="srow srow--qa"
-              data-search-item
-              data-search={edgeCaseHaystack(qa, charById)}
-              data-chars={qa.characters?.join(" ")}
+      <div class="edge-filter" role="group" aria-labelledby="edge-filter-label" data-edge-strip>
+        <span id="edge-filter-label" class="sr-only"><T text={ui.edgeCases.filterLabel} /></span>
+        <button type="button" class="edge-chip" aria-pressed="true" data-edge-all>
+          <T text={ui.edgeCases.all} />
+        </button>
+        {
+          edgeCaseCharacters.map((c) => (
+            <button
+              type="button"
+              class="edge-chip"
+              aria-pressed="false"
+              data-edge-chip={c.id}
+              style={{ "--chip": `var(--color-${c.faction})` }}
             >
-              <p class="srow-q">
-                <span class="text-gold">?</span>
-                <T text={qa.q} />
-              </p>
-              <p class="srow-a"><T text={qa.a} /></p>
-            </li>
-          ))}
-        </ul>
-      </SearchBar>
+              <span class="edge-chip-suit" aria-hidden="true">{cardSuit(c.card)}</span>
+              <T text={c.name} />
+            </button>
+          ))
+        }
+      </div>
+
+      <p class="search-empty" data-edge-no-matches hidden>
+        <T text={ui.edgeCases.noMatches} />
+      </p>
 
       <div class="mt-4 grid gap-4 md:grid-cols-2">
         {
@@ -460,12 +475,12 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
             <div
               class="rounded-xl border border-white/10 bg-ink-card/75 p-4 backdrop-blur-md"
               data-search-item
-              data-search={edgeCaseHaystack(qa, charById)}
+              data-edge-case
               data-chars={qa.characters?.join(" ")}
             >
               <p class="flex items-start gap-3 text-[0.95rem] font-medium text-bone/90">
                 <>
-                  <span class="text-gold">?</span>
+                  <span class="text-gold" data-search-skip>?</span>
                   <T text={qa.q} />
                 </>
               </p>
@@ -476,6 +491,101 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
           ))
         }
       </div>
+
+      <script>
+        const section = document.getElementById("edge-cases")!;
+        const strip = section.querySelector<HTMLElement>("[data-edge-strip]")!;
+        const allChip = strip.querySelector<HTMLButtonElement>("[data-edge-all]")!;
+        const chips = [...strip.querySelectorAll<HTMLButtonElement>("[data-edge-chip]")];
+        const status = section.querySelector<HTMLElement>("[data-edge-status]")!;
+        const shownCount = status.querySelector<HTMLElement>("[data-edge-shown]")!;
+        const noMatches = section.querySelector<HTMLElement>("[data-edge-no-matches]")!;
+        const cases = [...section.querySelectorAll<HTMLElement>("[data-edge-case]")].map((el) => ({
+          el,
+          ids: el.dataset.chars?.split(" ") ?? [],
+        }));
+        const selected = new Set<string>();
+        let arrival: IntersectionObserver | null = null;
+
+        function countShown() {
+          const shown = cases.filter(
+            ({ el }) => !el.hidden && !el.hasAttribute("data-filtered-out"),
+          ).length;
+          shownCount.textContent = String(shown);
+          status.hidden = shown === cases.length;
+          noMatches.hidden = selected.size === 0 || shown > 0;
+        }
+
+        function render() {
+          const matching = cases.filter(({ ids }) => [...selected].every((id) => ids.includes(id)));
+          for (const edgeCase of cases) {
+            edgeCase.el.toggleAttribute("data-filtered-out", !matching.includes(edgeCase));
+          }
+          allChip.setAttribute("aria-pressed", String(selected.size === 0));
+          for (const chip of chips) {
+            const id = chip.dataset.edgeChip!;
+            chip.setAttribute("aria-pressed", String(selected.has(id)));
+            chip.disabled = !selected.has(id) && !matching.some(({ ids }) => ids.includes(id));
+          }
+          countShown();
+          document.dispatchEvent(new Event("edge-filter-change"));
+        }
+
+        function updateFade() {
+          const max = strip.scrollWidth - strip.clientWidth;
+          strip.style.setProperty("--fade-l", strip.scrollLeft > 4 ? "1.5rem" : "0px");
+          strip.style.setProperty("--fade-r", strip.scrollLeft < max - 4 ? "1.5rem" : "0px");
+        }
+
+        function pulseOnArrival(chip: HTMLElement) {
+          arrival?.disconnect();
+          arrival = new IntersectionObserver(
+            ([entry], observer) => {
+              if (!entry.isIntersecting) return;
+              observer.disconnect();
+              chip.setAttribute("data-arrived", "");
+            },
+            { rootMargin: "0px 0px -30% 0px" },
+          );
+          arrival.observe(chip);
+        }
+
+        allChip.addEventListener("click", () => {
+          selected.clear();
+          render();
+        });
+
+        for (const chip of chips) {
+          chip.addEventListener("click", () => {
+            const id = chip.dataset.edgeChip!;
+            if (!selected.delete(id)) selected.add(id);
+            render();
+          });
+        }
+
+        document.addEventListener("click", (event) => {
+          const link = (event.target as Element).closest<HTMLElement>("[data-edge-filter]");
+          if (!link) return;
+          const chip = chips.find((c) => c.dataset.edgeChip === link.dataset.edgeFilter)!;
+          const viaKeyboard = event.detail === 0;
+          selected.clear();
+          selected.add(chip.dataset.edgeChip!);
+          render();
+          pulseOnArrival(chip);
+          requestAnimationFrame(() => {
+            strip.scrollLeft = chip.offsetLeft - (strip.clientWidth - chip.offsetWidth) / 2;
+            if (viaKeyboard) chip.focus({ preventScroll: true });
+          });
+        });
+
+        strip.addEventListener("animationend", (event) => {
+          (event.target as Element).removeAttribute("data-arrived");
+        });
+        strip.addEventListener("scroll", updateFade, { passive: true });
+        window.addEventListener("resize", updateFade);
+        document.addEventListener("search-change", countShown);
+        updateFade();
+      </script>
     </section>
   </main>
 

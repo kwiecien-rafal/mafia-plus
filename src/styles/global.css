@@ -728,7 +728,8 @@ html.js .example-toggle {
   outline-offset: 2px;
 }
 
-html.js .example-sets[data-expanded="false"] .example-row--extra { display: none; }
+html.js:not([data-search]) .example-sets[data-expanded="false"] .example-row--extra { display: none; }
+html.js[data-search] .example-toggle { display: none; }
 
 .example-sets[data-expanded="false"] .example-toggle-label[data-when="less"],
 .example-sets[data-expanded="true"] .example-toggle-label[data-when="more"] {
@@ -747,34 +748,28 @@ html.js .example-sets[data-expanded="false"] .example-row--extra { display: none
   .example-toggle-chevron { transition: none; }
 }
 
-/* ── Section search ───────────────────────────────────────────────────
-   One frosted bar per searchable section (see SearchBar.astro). JS-gated —
-   the input is dead without it — and sticky just below the header: the
-   script measures --header-h/--header-tier1-h onto :root, and the top
-   offset follows the quick-return header's two states with its easing. */
-.search-sticky { display: none; }
-html.js .search-sticky {
-  display: block;
-  position: sticky;
-  top: calc(var(--header-h, 6rem) + 0.6rem);
-  z-index: 30;
-  margin-top: 1.25rem;
-  transition: top 0.28s ease;
+.site-search { display: none; }
+html.js .site-search {
+  display: flex;
+  flex: none;
+  align-self: stretch;
+  align-items: center;
 }
-html.js:has([data-site-header][data-condensed]) .search-sticky {
-  top: calc(var(--header-h, 6rem) - var(--header-tier1-h, 0px) + 0.6rem);
+@media (min-width: 40rem) {
+  html.js .site-search { width: 16rem; }
 }
 
 .search-bar {
   display: flex;
+  flex: 1;
+  min-width: 0;
+  height: 2.25rem;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.4rem 0.9rem;
-  border: 1px solid rgb(255 255 255 / 0.1);
-  border-radius: 0.9rem;
+  padding: 0 0.25rem 0 0.8rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 9999px;
   background: color-mix(in srgb, var(--color-ink-card) 82%, transparent);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
   transition: border-color 0.2s;
 }
 .search-bar:focus-within {
@@ -790,8 +785,11 @@ html.js:has([data-site-header][data-condensed]) .search-sticky {
 
 .search-input {
   flex: 1;
-  min-width: 4rem;
-  padding: 0.35rem 0;
+  align-self: stretch;
+  min-width: 0;
+  padding: 0;
+  -webkit-appearance: none;
+  appearance: none;
   background: transparent;
   border: 0;
   outline: 0;
@@ -805,51 +803,76 @@ html.js:has([data-site-header][data-condensed]) .search-sticky {
 .search-input::-webkit-search-cancel-button { display: none; }
 
 .search-count {
+  display: none;
   flex: none;
   font-size: 0.8rem;
   color: var(--color-muted);
   font-variant-numeric: tabular-nums;
 }
+html[data-search] .search-count { display: inline; }
 
+.search-toggle,
+.search-back,
 .search-clear {
+  display: none;
   flex: none;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 9999px;
-  border: 1px solid transparent;
-  color: var(--color-muted);
-  font-size: 1.05rem;
-  line-height: 1;
-  cursor: pointer;
-  transition: color 0.2s, border-color 0.2s;
-}
-.search-clear:hover { color: var(--color-bone); border-color: rgb(255 255 255 / 0.2); }
-.search-clear:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
-
-/* Character filter chip, set from a card-back edge-cases link. display:contents
-   keeps the chip inline in the bar's flex row. */
-.search-chips { display: contents; }
-.search-chip {
-  flex: none;
-  display: inline-flex;
+  align-self: stretch;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.2rem 0.6rem;
+  justify-content: center;
   border-radius: 9999px;
-  border: 1px solid color-mix(in srgb, var(--color-gold) 55%, transparent);
-  background: color-mix(in srgb, var(--color-gold) 20%, transparent);
-  color: var(--color-gold);
-  font-size: 0.8rem;
-  white-space: nowrap;
+  color: var(--color-muted);
   cursor: pointer;
-  transition: background-color 0.2s, color 0.2s;
+  transition: color 0.2s;
 }
-.search-chip:hover {
-  background: color-mix(in srgb, var(--color-gold) 32%, transparent);
+.search-toggle svg,
+.search-back svg,
+.search-clear svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+.search-toggle {
+  width: 2.5rem;
   color: var(--color-bone);
 }
-.search-chip:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
-.search-chip-x { opacity: 0.8; }
+.search-back,
+.search-clear { width: 2.25rem; }
+@media (pointer: coarse) {
+  .search-back,
+  .search-clear { margin-block: -0.25rem; }
+}
+html[data-search] .search-clear { display: inline-flex; }
+@media (hover: hover) {
+  .search-toggle:hover { color: var(--color-gold); }
+  .search-back:hover,
+  .search-clear:hover { color: var(--color-bone); }
+}
+.search-toggle:focus-visible,
+.search-back:focus-visible,
+.search-clear:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: -2px;
+}
+
+@media (max-width: 39.99rem) {
+  .search-toggle { display: inline-flex; }
+  .search-bar { padding-left: 0.25rem; }
+  .search-bar > .search-icon { display: none; }
+  [data-site-header]:not([data-search-open]) .search-bar { display: none; }
+  [data-site-header][data-search-open] .search-toggle { display: none; }
+  [data-site-header][data-search-open] .search-back { display: inline-flex; }
+  [data-site-header][data-search-open] .section-rail { visibility: hidden; }
+  [data-site-header][data-search-open] .site-search {
+    position: absolute;
+    inset: 0;
+    padding-inline: 1rem;
+  }
+}
+@media (max-width: 39.99rem) and (prefers-reduced-motion: no-preference) {
+  [data-site-header][data-search-open] .search-bar { animation: search-open 0.18s ease-out; }
+}
+@keyframes search-open {
+  from { opacity: 0; }
+}
 
 .search-empty {
   margin-top: 0.9rem;
@@ -866,6 +889,22 @@ html.js:has([data-site-header][data-condensed]) .search-sticky {
 [data-search-item][hidden],
 [data-search-group][hidden] { display: none !important; }
 
+[data-search-section][data-search-empty] { padding-block: 0; }
+[data-search-section][data-search-empty] > * { display: none !important; }
+
+html[data-search] .hero {
+  position: absolute;
+  visibility: hidden;
+}
+html[data-search] .banner-stage { display: none; }
+html[data-search] [data-site-header] { margin-bottom: calc(-1 * var(--tier1-h, 0px)); }
+
+::highlight(search) {
+  background-color: var(--color-gold);
+  color: var(--color-ink);
+  text-shadow: none;
+}
+
 /* Card-back link to the character's tagged edge cases. */
 .edge-link {
   display: inline-flex;
@@ -878,185 +917,126 @@ html.js:has([data-site-header][data-condensed]) .search-sticky {
 }
 .edge-link:hover { color: var(--color-bone); text-decoration: underline; }
 .edge-link:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+.edge-link svg {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  transition: translate 0.2s ease;
+}
+@media (hover: hover) {
+  .edge-link:hover svg { translate: 0 2px; }
+}
 
-/* ── Mobile search: trigger + full-screen overlay ─────────────────────
-   Below sm the inline bar gives way to a trigger button; tapping it opens
-   a full-screen sheet (input on top, compact result rows below) so the
-   keyboard never stacks against the sticky header. The overlay element is
-   re-parented to <body> by the SearchBar script. */
-.search-trigger {
+[data-filtered-out] { display: none !important; }
+
+.edge-filter-status {
+  flex: none;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.edge-filter { display: none; }
+html.js .edge-filter {
+  position: relative;
   display: flex;
-  width: 100%;
-  align-items: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0.4rem 0.9rem;
-  border: 1px solid rgb(255 255 255 / 0.1);
-  border-radius: 0.9rem;
-  background: color-mix(in srgb, var(--color-ink-card) 82%, transparent);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  color: var(--color-muted);
-  font-size: 1rem;
-  text-align: left;
-  cursor: pointer;
+  margin-top: 1.25rem;
 }
-.search-trigger:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
-.search-trigger-label {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-/* With an active chip the placeholder text yields the row to it. */
-.search-trigger .search-chips:not(:empty) ~ .search-trigger-label { display: none; }
-
 @media (max-width: 39.99rem) {
-  .search-bar--page,
-  .search-empty--page { display: none; }
-}
-@media (min-width: 40rem) {
-  .search-trigger { display: none; }
-  .search-overlay { display: none !important; }
+  html.js .edge-filter {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    margin: 0.75rem -0.25rem 0;
+    padding: 0.5rem 0.25rem;
+    --fade-l: 0px;
+    --fade-r: 0px;
+    -webkit-mask: linear-gradient(
+      90deg,
+      transparent 0,
+      #000 var(--fade-l),
+      #000 calc(100% - var(--fade-r)),
+      transparent 100%
+    );
+    mask: linear-gradient(
+      90deg,
+      transparent 0,
+      #000 var(--fade-l),
+      #000 calc(100% - var(--fade-r)),
+      transparent 100%
+    );
+  }
+  .edge-filter::-webkit-scrollbar { display: none; }
 }
 
-html[data-search-lock],
-html[data-search-lock] body { overflow: hidden; }
-
-.search-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  background: var(--color-ink);
-}
-.search-overlay:not([hidden]) {
-  display: flex;
-  flex-direction: column;
-}
-
-.search-overlay-bar {
-  display: flex;
+.edge-chip {
+  --chip: var(--color-gold);
+  display: inline-flex;
+  flex: none;
   align-items: center;
-  gap: 0.25rem;
-  padding: max(0.6rem, env(safe-area-inset-top)) 0.75rem 0.6rem;
-  border-bottom: 1px solid rgb(255 255 255 / 0.1);
-}
-.search-overlay-bar .search-bar { flex: 1; min-width: 0; }
-.search-bar--overlay .search-clear {
-  width: 2.75rem;
-  height: 2.75rem;
-  font-size: 1.3rem;
-}
-
-.search-cancel {
-  flex: none;
-  min-height: 2.75rem;
-  padding: 0 0.6rem;
-  color: var(--color-gold);
-  font-size: 0.95rem;
-  cursor: pointer;
-}
-.search-cancel:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
-
-.search-overlay-results {
-  flex: 1;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  padding: 0.25rem 1rem calc(1.5rem + env(safe-area-inset-bottom));
-}
-
-/* ── Search result rows ───────────────────────────────────────────────
-   Dense list projection of the cards for the overlay: a tappable head
-   (card, name, badges), the ability clamped to two lines, and an in-place
-   expansion for the rest. Q/A rows (edge cases) are read-only. */
-.srow { border-bottom: 1px solid rgb(255 255 255 / 0.08); }
-
-.srow-head {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  gap: 0.75rem;
-  min-height: 3rem;
-  padding: 0.6rem 0.1rem 0.15rem;
-  text-align: left;
-  color: var(--color-bone);
-  cursor: pointer;
-}
-.srow-card {
-  flex: none;
-  min-width: 2.9rem;
-  font-size: 1.15rem;
-  letter-spacing: 0.02em;
-}
-.srow-main {
-  display: flex;
-  flex: 1;
-  min-width: 0;
-  flex-direction: column;
-  gap: 0.15rem;
-}
-.srow-name { font-size: 1.05rem; line-height: 1.2; }
-.srow-badges { display: flex; flex-wrap: wrap; gap: 0.3rem; }
-.srow-badge {
-  border-radius: 0.375rem;
-  background: rgb(255 255 255 / 0.07);
-  padding: 0.1rem 0.45rem;
-  font-size: 0.65rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--color-bone) 85%, transparent);
-}
-.srow-chevron {
-  flex: none;
-  width: 1.1rem;
-  height: 1.1rem;
+  gap: 0.4rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--color-ink-card) 75%, transparent);
   color: var(--color-muted);
-  transition: transform 0.25s ease;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, opacity 0.2s;
 }
-.srow[data-expanded] .srow-chevron { transform: rotate(180deg); }
+.edge-chip-suit {
+  margin-left: -0.2rem;
+  color: var(--chip);
+}
+@supports (text-box: trim-both cap alphabetic) {
+  .edge-chip { padding-block: 0.6rem; }
+  .edge-chip > * { text-box: trim-both cap alphabetic; }
+}
+.edge-chip[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--chip) 70%, transparent);
+  background: color-mix(in srgb, var(--chip) 24%, transparent);
+  color: var(--color-bone);
+}
+.edge-chip:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+@media (hover: hover) {
+  .edge-chip:not(:disabled):hover {
+    border-color: color-mix(in srgb, var(--chip) 55%, transparent);
+    color: var(--color-bone);
+  }
+}
+.edge-chip:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
 
-.srow-text {
-  padding: 0 0.1rem 0.75rem;
-  font-size: 0.9rem;
-  line-height: 1.5;
-  color: color-mix(in srgb, var(--color-bone) 90%, transparent);
+@media (prefers-reduced-motion: no-preference) {
+  .edge-chip[data-arrived] { animation: edge-arrive 1.1s ease-out; }
+  [data-edge-case] { transition: opacity 0.25s ease, translate 0.25s ease; }
+  @starting-style {
+    [data-edge-case] {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+  }
 }
-.srow:not([data-expanded]) .srow-ability {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  overflow: hidden;
+@keyframes edge-arrive {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-gold) 75%, transparent); }
+  100% { box-shadow: 0 0 0 0.45rem transparent; }
 }
-.srow:not([data-expanded]) .srow-more { display: none; }
-.srow-flavor { margin-top: 0.5rem; font-style: italic; color: var(--color-muted); }
-.srow-note {
-  margin-top: 0.5rem;
-  border-top: 1px solid rgb(255 255 255 / 0.1);
-  padding-top: 0.5rem;
-  font-size: 0.8rem;
-  color: color-mix(in srgb, var(--color-muted) 80%, transparent);
-}
-.srow-cards { margin-top: 0.5rem; font-size: 0.8rem; color: var(--color-muted); }
-
-.srow--qa { padding: 0.7rem 0.1rem 0.8rem; }
-.srow-q {
-  font-size: 0.92rem;
-  font-weight: 500;
-  color: color-mix(in srgb, var(--color-bone) 90%, transparent);
-}
-.srow-a { margin-top: 0.35rem; font-size: 0.92rem; color: var(--color-syndicate); }
 
 @media (prefers-reduced-motion: reduce) {
-  html.js .search-sticky,
   .search-bar,
+  .search-toggle,
+  .search-back,
   .search-clear,
-  .search-chip,
-  .search-trigger,
-  .srow-chevron,
-  .edge-link { transition: none; }
+  .edge-link,
+  .edge-link svg,
+  .edge-chip { transition: none; }
 }
 
 /* ── Example-sets layout ──────────────────────────────────────────────
