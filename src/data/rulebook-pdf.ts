@@ -232,7 +232,7 @@ function docDefinition(lang: Lang): TDocumentDefinitions {
   if (closingNotes.length) {
     content.push(...heading(ui.headings.closingNotes[lang]), ...blocks(closingNotes, lang));
   }
-  content.push(...charactersSection(lang), ...exampleSetsSection(lang), ...edgeCasesSection(lang));
+  content.push(...charactersSection(lang), ...edgeCasesSection(lang), ...exampleSetsSection(lang));
 
   return {
     pageSize: "A4",

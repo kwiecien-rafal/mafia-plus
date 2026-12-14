@@ -80,14 +80,14 @@
   characters: [lady_of_the_night]
 - q:
     pl: Gdy **Mafia** strzeli w **Nocy** w **Świętego**, który wciąż ma dwa życia, a równocześnie jest leczony przez **Lekarza**, czy **Święty** traci swoje pierwsze życie?
-    en: When the **Mafia** shoots the **Saint** during the **Night**, while the Saint still has two lives and is being healed by the **Doctor** at the same time, does the **Saint** lose their first life?
+    en: When the **Mafia** shoots the **Saint** during the **Night**, while the **Saint** still has two lives and is being healed by the **Doctor** at the same time, does the **Saint** lose their first life?
   a:
     pl: NIE.
     en: NO.
   characters: [saint, doctor]
 - q:
     pl: Gdy **Mafia** strzeli w **Nocy** w **Świętego**, który wciąż ma dwa życia, a równocześnie jest chroniony przez **Ochroniarza**, co się dzieje?
-    en: When the **Mafia** shoots the **Saint** during the **Night**, while the Saint still has two lives and is being protected by the **Bodyguard** at the same time, what happens?
+    en: When the **Mafia** shoots the **Saint** during the **Night**, while the **Saint** still has two lives and is being protected by the **Bodyguard** at the same time, what happens?
   a:
     pl: "**OCHRONIARZ** ZOSTAJE WYELIMINOWANY. **ŚWIĘTY** NIE TRACI ŻYCIA."
     en: THE **BODYGUARD** IS ELIMINATED. THE **SAINT** LOSES NO LIFE.
@@ -135,8 +135,8 @@
     en: NO.
   characters: [bodyguard, angel_of_death]
 - q:
-    pl: Gdy **Barman** przesunie kulę **Mafii**, a kula trafi na osobę wywiezioną przez Kolejarza, co się dzieje?
-    en: When the **Bartender** shifts the **Mafia's** bullet and it lands on a person shipped out by the Railwayman, what happens?
+    pl: Gdy **Barman** przesunie kulę **Mafii**, a kula trafi na osobę wywiezioną przez **Kolejarza**, co się dzieje?
+    en: When the **Bartender** shifts the **Mafia's** bullet and it lands on a person shipped out by the **Railwayman**, what happens?
   a:
     pl: NIKT NIE ZOSTAJE WYELIMINOWANY.
     en: NO ONE IS ELIMINATED.

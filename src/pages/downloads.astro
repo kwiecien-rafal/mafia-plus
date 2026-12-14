@@ -26,7 +26,7 @@ const cards = (["pl", "en"] as const).map((lang) => ({
 
     <ul class="mt-12 space-y-5">
       {cards.map((card) => (
-        <li class="download-card rounded-2xl border border-white/10 bg-ink-card/50 p-6">
+        <li class="download-card rounded-xs border border-white/10 bg-ink-card/50 p-6">
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
               <h2 class="font-display text-xl text-bone">
@@ -54,7 +54,7 @@ const cards = (["pl", "en"] as const).map((lang) => ({
                 data-md-name={card.md.filename}
                 data-md-size={kb(card.md.bytes)}
                 aria-busy="false"
-                class="download-btn inline-flex items-center justify-center gap-2 rounded-full border border-gold/50 px-5 py-2 text-sm font-semibold text-gold transition-colors hover:border-gold hover:bg-gold/10"
+                class="download-btn inline-flex items-center justify-center gap-2 rounded-xs border border-gold/50 px-5 py-2 text-sm font-semibold text-gold transition-colors hover:border-gold hover:bg-gold/10"
               >
                 <span class="download-label inline-flex items-center gap-2"><T text={downloadsCopy.download} /> ↓</span>
                 <span class="download-spinner items-center gap-2" aria-hidden="true">

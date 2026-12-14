@@ -112,8 +112,8 @@ edgeCases:
     pl: Żaden ze scenariuszy dla wybranych postaci nie pasuje do wyszukiwania.
     en: None of the edge cases for the selected characters match the search.
 footer:
-  pl: Hobbystyczny projekt. Autorska wersja Mafii rozwijana z przyjaciółmi przez lata.
-  en: A hobby project. Homemade take on Mafia, refined with friends over the years.
+  pl: W tym mieście... ufaj komu uważasz i uważaj komu ufasz.
+  en: In this city... trust whom you choose, but choose whom you trust.
 notFound:
   heading:
     pl: Nie ma takiej strony
@@ -133,14 +133,14 @@ sectionNav:
     label:
       pl: Zasady
       en: Rules
-  - id: setup
-    label:
-      pl: Przykładowe zestawy
-      en: Example Sets
   - id: edge-cases
     label:
       pl: Skrajne scenariusze
       en: Edge Cases
+  - id: setup
+    label:
+      pl: Przykładowe zestawy
+      en: Example Sets
 downloadsCopy:
   download:
     pl: Pobierz

@@ -233,6 +233,33 @@ During the **Night** shift behind the bar, the **Bartender** can get the **Mafia
 
 *"C'mon! Won't you drink with your neighbor?"*
 
+## Edge Cases
+
+- When the **Doctor** heals someone, but that same **Night** the person is **marked for the second time** by the **Angel of Death**, are they eliminated? - YES.
+- Can the **Doctor** heal themselves? - YES.
+- Can the **Doctor** heal the same person more than once? - YES.
+- Can the **Railwayman** ship themselves out of town? - NO.
+- Can the **Detective** investigate themselves? - NO.
+- Can the **Detective** investigate a person shipped out by the **Railwayman**? - NO.
+- Can the **Bodyguard** protect themselves? - NO.
+- Can the **Loose Cannon** shoot themselves? - YES. *(why? no idea, but they can)*
+- Can a blackmailed person **vote** against the **Blackmailer** if the **vote** is secret? - NO.
+- Can the **Blackmailer** blackmail themselves? - NO.
+- Can the **Lady of the Night** check herself on **Night Zero**? - NO.
+- When the **Mafia** shoots the **Saint** during the **Night**, while the **Saint** still has two lives and is being healed by the **Doctor** at the same time, does the **Saint** lose their first life? - NO.
+- When the **Mafia** shoots the **Saint** during the **Night**, while the **Saint** still has two lives and is being protected by the **Bodyguard** at the same time, what happens? - THE **BODYGUARD** IS ELIMINATED. THE **SAINT** LOSES NO LIFE.
+- When the **Loose Cannon** shoots the **Saint**, who still has two lives, while being protected by the **Bodyguard** at the same time, what happens? - THE **BODYGUARD** IS ELIMINATED. THE **SAINT** LOSES NO LIFE.
+- When the **Mafia** shoots someone during the **Night** who is protected by the **Bodyguard**, and the **Doctor** healed the **Bodyguard** that same **Night**, what happens? - NO ONE IS ELIMINATED.
+- When the **Mafia** shoots someone being healed by the **Doctor** who is at the same time protected by the **Bodyguard**, what happens? - NO ONE IS ELIMINATED
+- Can the **Angel of Death** mark themselves? - YES. *(why? no idea, but they can)*
+- How many times must the **Angel of Death** mark the **Saint** for them to be eliminated? - 4
+- Does the **Bodyguard** protect against the **Angel of Death's** second mark? - NO.
+- When the **Bartender** shifts the **Mafia's** bullet and it lands on a person shipped out by the **Railwayman**, what happens? - NO ONE IS ELIMINATED.
+- Does the **Bodyguard** protect against the **Bomber** blowing themselves up? - YES.
+- The **Chairman** and **Chairman's Daughter** can use their **ability** during, or "right after," the vote. Up to exactly which moment can these characters use their **abilities**? - UNTIL THE GAME MASTER CARRIES OUT THE SENTENCE
+- If the **Bomber** dies and the person next to them has been shipped out by the **Railwayman**, what happens? - NO ONE IS ELIMINATED ON THAT SIDE.
+- If the **Bomber** dies and the person next to them is already **eliminated**, what happens? - THE NEAREST LIVING PERSON ON THAT SIDE IS ELIMINATED
+
 ## Example Character Card Sets
 
 | Players | Stats | City | Mafia | Syndicate |
@@ -255,30 +282,3 @@ During the **Night** shift behind the bar, the **Bartender** can get the **Mafia
 | 21 | 11-5-5 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry<br />Gun Shop Owner<br />Railwayman<br />Chairman<br />Bodyguard<br />Citizen x2 | Mafia Boss<br />Blackmailer<br />Coquette<br />Janitor<br />Mafioso | Bartender<br />Angel of Death<br />Bomber+<br />Mayor<br />Chairman's Daughter |
 | 22 | 12-5-5 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry<br />Gun Shop Owner<br />Railwayman<br />Chairman<br />Bodyguard<br />Citizen x3 | Mafia Boss<br />Blackmailer<br />Coquette<br />Janitor<br />Mafioso | Bartender<br />Angel of Death<br />Bomber+<br />Mayor<br />Chairman's Daughter |
 | 23 | 12-6-5 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry<br />Gun Shop Owner<br />Railwayman<br />Chairman<br />Bodyguard<br />Citizen x3 | Mafia Boss<br />Blackmailer<br />Coquette<br />Janitor<br />Mafioso x2 | Bartender<br />Angel of Death<br />Bomber+<br />Mayor<br />Chairman's Daughter |
-
-## Edge Cases
-
-- When the **Doctor** heals someone, but that same **Night** the person is **marked for the second time** by the **Angel of Death**, are they eliminated? - YES.
-- Can the **Doctor** heal themselves? - YES.
-- Can the **Doctor** heal the same person more than once? - YES.
-- Can the **Railwayman** ship themselves out of town? - NO.
-- Can the **Detective** investigate themselves? - NO.
-- Can the **Detective** investigate a person shipped out by the **Railwayman**? - NO.
-- Can the **Bodyguard** protect themselves? - NO.
-- Can the **Loose Cannon** shoot themselves? - YES. *(why? no idea, but they can)*
-- Can a blackmailed person **vote** against the **Blackmailer** if the **vote** is secret? - NO.
-- Can the **Blackmailer** blackmail themselves? - NO.
-- Can the **Lady of the Night** check herself on **Night Zero**? - NO.
-- When the **Mafia** shoots the **Saint** during the **Night**, while the Saint still has two lives and is being healed by the **Doctor** at the same time, does the **Saint** lose their first life? - NO.
-- When the **Mafia** shoots the **Saint** during the **Night**, while the Saint still has two lives and is being protected by the **Bodyguard** at the same time, what happens? - THE **BODYGUARD** IS ELIMINATED. THE **SAINT** LOSES NO LIFE.
-- When the **Loose Cannon** shoots the **Saint**, who still has two lives, while being protected by the **Bodyguard** at the same time, what happens? - THE **BODYGUARD** IS ELIMINATED. THE **SAINT** LOSES NO LIFE.
-- When the **Mafia** shoots someone during the **Night** who is protected by the **Bodyguard**, and the **Doctor** healed the **Bodyguard** that same **Night**, what happens? - NO ONE IS ELIMINATED.
-- When the **Mafia** shoots someone being healed by the **Doctor** who is at the same time protected by the **Bodyguard**, what happens? - NO ONE IS ELIMINATED
-- Can the **Angel of Death** mark themselves? - YES. *(why? no idea, but they can)*
-- How many times must the **Angel of Death** mark the **Saint** for them to be eliminated? - 4
-- Does the **Bodyguard** protect against the **Angel of Death's** second mark? - NO.
-- When the **Bartender** shifts the **Mafia's** bullet and it lands on a person shipped out by the Railwayman, what happens? - NO ONE IS ELIMINATED.
-- Does the **Bodyguard** protect against the **Bomber** blowing themselves up? - YES.
-- The **Chairman** and **Chairman's Daughter** can use their **ability** during, or "right after," the vote. Up to exactly which moment can these characters use their **abilities**? - UNTIL THE GAME MASTER CARRIES OUT THE SENTENCE
-- If the **Bomber** dies and the person next to them has been shipped out by the **Railwayman**, what happens? - NO ONE IS ELIMINATED ON THAT SIDE.
-- If the **Bomber** dies and the person next to them is already **eliminated**, what happens? - THE NEAREST LIVING PERSON ON THAT SIDE IS ELIMINATED

@@ -42,6 +42,16 @@ const edgeCaseCharacters = rosterByFaction
   .flatMap(({ members }) => members)
   .filter((c) => edgeCases.some((e) => e.characters?.includes(c.id)));
 
+const wordStems = (text: string) =>
+  text.toLowerCase().split(/\s+/).map((word) => word.slice(0, 4)).join(" ");
+
+const characterMentionClass = (ids: string[] = []) => (mention: string) => {
+  const mentioned = ids
+    .map((id) => charById.get(id)!)
+    .find((c) => [c.name.pl, c.name.en].some((name) => wordStems(name) === wordStems(mention)));
+  return mentioned && factions[mentioned.faction].style.text;
+};
+
 function nm(id: string, lang: "pl" | "en") {
   return charById.get(id)?.name[lang] ?? id;
 }
@@ -50,21 +60,15 @@ const both = (fn: (lang: "pl" | "en") => string): Bilingual => ({
   en: fn("en"),
 });
 
-// Renders a lineup slot the way the source rulebook table phrases it: counts as
-// "Name x2", either-or slots joined by " / ", and a multi-pick pool on its own
-// line under a lead-in (prefixed with "+" when it follows a fixed character).
-function itemText(item: LineupItem, isFirst: boolean): Bilingual {
-  if ("count" in item) return both((l) => `${nm(item.id, l)} x${item.count}`);
-  if ("oneOf" in item)
-    return both((l) => item.oneOf.map((i) => nm(i, l)).join(" / "));
-  if ("anyOf" in item) {
-    const list = (l: "pl" | "en") =>
-      item.anyOf.map((i) => nm(i, l)).join(" / ");
-    if (item.pick === 1) return both(list);
-    const lead = exampleSetPoolPhrase[item.pick];
-    return both((l) => `${isFirst ? "" : "+"}${lead?.[l] ?? ""}\n${list(l)}`);
-  }
-  return both((l) => nm(item.id, l));
+function itemNames(item: LineupItem): Bilingual[] {
+  const ids = "oneOf" in item ? item.oneOf : "anyOf" in item ? item.anyOf : [item.id];
+  return ids.map((id) => both((l) => nm(id, l)));
+}
+
+function poolLead(item: LineupItem, isFirst: boolean): Bilingual | undefined {
+  if (!("anyOf" in item) || item.pick === 1) return undefined;
+  const lead = exampleSetPoolPhrase[item.pick];
+  return both((l) => `${isFirst ? "" : "+"}${lead?.[l] ?? ""}`);
 }
 ---
 
@@ -186,7 +190,7 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
           <div
             data-rules-card
             data-search-item
-            class="rounded-2xl border border-white/10 bg-ink-card/75 p-6 backdrop-blur-md"
+            class="rounded-xs border border-white/10 bg-ink-card/75 p-6 backdrop-blur-md"
           >
             <h3 class="font-display text-xl text-gold">
               <T text={ui.headings.glossary} />
@@ -210,7 +214,7 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
           <div
             data-rules-card
             data-search-item
-            class="rounded-2xl border border-white/10 bg-ink-card/75 p-6 backdrop-blur-md"
+            class="rounded-xs border border-white/10 bg-ink-card/75 p-6 backdrop-blur-md"
           >
             <h3 class="font-display text-xl text-gold">
               <T text={ui.headings.abilityKinds} />
@@ -238,7 +242,7 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
           <div
             data-rules-card
             data-search-item
-            class="rounded-2xl border border-white/10 bg-ink-card/75 p-6 backdrop-blur-md"
+            class="rounded-xs border border-white/10 bg-ink-card/75 p-6 backdrop-blur-md"
           >
             <h3 class="font-display text-xl text-gold">
               <T text={ui.headings.checking} />
@@ -308,131 +312,6 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
       }
     </script>
 
-    <!-- ── Example sets ──────────────────────────────────────── -->
-    <section id="setup" data-search-section class="py-12">
-      <h2 class="heading-plate font-display text-3xl text-bone sm:text-4xl">
-        <T text={ui.nav.setup} />
-      </h2>
-      <div class="example-sets mt-4" data-expanded="false">
-      <div
-        class="example-table-wrap overflow-x-auto rounded-2xl border border-white/10 bg-ink-card/75 backdrop-blur-md"
-      >
-        <table class="example-table w-full border-collapse text-left text-[0.95rem]">
-          <thead class="bg-white/5 uppercase tracking-wide text-muted">
-            <tr>
-              <th class="example-col-players px-4 py-3"
-                ><T text={exampleSetsHeaders.players} /></th
-              >
-              <th class="example-col-stats px-4 py-3"
-                ><T text={exampleSetsHeaders.stats} /></th
-              >
-              <th class={`px-4 py-3 ${factions.city.style.text}`}
-                ><T text={factions.city.name}/> {factions.city.suit}</th
-              >
-              <th class={`px-4 py-3 ${factions.mafia.style.text}`}
-                ><T text={factions.mafia.name}/> {factions.mafia.suit}</th
-              >
-              <th class={`px-4 py-3 ${factions.syndicate.style.text}`}
-                >
-                <T text={factions.syndicate.name}/> {factions.syndicate.suit}</th
-              >
-            </tr>
-          </thead>
-          <tbody id="example-sets-rows" class="divide-y divide-white/5">
-            {
-              exampleSets.map((set, i) => (
-                <tr class={`align-top ${i >= 7 ? "example-row--extra" : ""}`} data-search-item>
-                  <td class="example-col-players px-4 py-4 font-display text-bone">
-                    <span class="example-players-num">{set.players}</span>
-                    <T
-                      text={exampleSetsHeaders.playersUnit}
-                      class="example-players-word"
-                    />
-                  </td>
-                  <td class="example-col-stats px-4 py-4">
-                    <span class="example-stats-pill font-mono text-gold">
-                      {set.stats}
-                    </span>
-                  </td>
-                  {factionOrder.map((f) => (
-                    <td class="example-cell-faction px-4 py-4">
-                      <span class={`example-cell-label ${factions[f].style.text}`} data-search-skip>
-                        <T text={factions[f].name} /> {factions[f].suit} 
-                      </span>
-                      <ul class="space-y-1 text-bone/85">
-                        {set[f].length === 0 ? (
-                          <li class="text-muted">—</li>
-                        ) : (
-                          set[f].map((item, idx) => (
-                            <T
-                              text={itemText(item, idx === 0)}
-                              as="li"
-                              class="whitespace-pre-line"
-                            />
-                          ))
-                        )}
-                      </ul>
-                    </td>
-                  ))}
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
-      </div>
-
-      <button
-        type="button"
-        class="example-toggle"
-        aria-controls="example-sets-rows"
-        aria-expanded="false"
-      >
-        <span class="example-toggle-label" data-when="more">
-          <T text={ui.exampleSets.showMore} />
-        </span>
-        <span class="example-toggle-label" data-when="less">
-          <T text={ui.exampleSets.showLess} />
-        </span>
-        <svg
-          class="example-toggle-chevron"
-          viewBox="0 0 24 24"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M6 9l6 6 6-6"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"></path>
-        </svg>
-      </button>
-      </div>
-
-      <script>
-        // Toggle the example-sets table between its seven-row preview (≤12
-        // players) and the full range. State lives on the wrapper so the CSS
-        // drives the rows, label and chevron off one attribute.
-        document
-          .querySelectorAll<HTMLElement>(".example-sets")
-          .forEach((root) => {
-            const toggle = root.querySelector<HTMLButtonElement>(".example-toggle");
-            if (!toggle) return;
-            toggle.addEventListener("click", () => {
-              const wasExpanded = root.dataset.expanded === "true";
-              root.dataset.expanded = String(!wasExpanded);
-              toggle.setAttribute("aria-expanded", String(!wasExpanded));
-              // Collapsing from far down the list can strand the viewport below
-              // the table; pull the section heading back into view.
-              const section = root.closest("section");
-              if (wasExpanded && section && section.getBoundingClientRect().top < 0) {
-                section.scrollIntoView({ behavior: "smooth", block: "start" });
-              }
-            });
-          });
-      </script>
-    </section>
-
     <!-- ── Edge cases ───────────────────────────────────────── -->
     <section id="edge-cases" data-search-section class="py-12">
       <div class="flex items-center justify-between gap-4">
@@ -473,7 +352,7 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
         {
           edgeCases.map((qa) => (
             <div
-              class="rounded-xl border border-white/10 bg-ink-card/75 p-4 backdrop-blur-md"
+              class="rounded-xs border border-white/10 bg-ink-card/75 p-4 backdrop-blur-md"
               data-search-item
               data-edge-case
               data-chars={qa.characters?.join(" ")}
@@ -481,7 +360,7 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
               <p class="flex items-start gap-3 text-[0.95rem] font-medium text-bone/90">
                 <>
                   <span class="text-gold" data-search-skip>?</span>
-                  <T text={qa.q} />
+                  <T text={qa.q} strongClass={characterMentionClass(qa.characters)} />
                 </>
               </p>
               <p class="mt-3 border-t border-white/10 pt-3 text-[0.95rem] text-syndicate">
@@ -585,6 +464,136 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
         window.addEventListener("resize", updateFade);
         document.addEventListener("search-change", countShown);
         updateFade();
+      </script>
+    </section>
+
+    <!-- ── Example sets ──────────────────────────────────────── -->
+    <section id="setup" data-search-section class="py-12">
+      <h2 class="heading-plate font-display text-3xl text-bone sm:text-4xl">
+        <T text={ui.nav.setup} />
+      </h2>
+      <div class="example-sets mt-4" data-expanded="false">
+      <div
+        class="example-table-wrap overflow-x-auto rounded-xs border border-white/10 bg-ink-card/75 backdrop-blur-md"
+      >
+        <table class="example-table w-full border-collapse text-left text-[0.95rem]">
+          <thead class="bg-white/5 uppercase tracking-wide text-muted">
+            <tr>
+              <th class="example-col-players px-4 py-3"
+                ><T text={exampleSetsHeaders.players} /></th
+              >
+              <th class="example-col-stats px-4 py-3"
+                ><T text={exampleSetsHeaders.stats} /></th
+              >
+              <th class={`px-4 py-3 ${factions.city.style.text}`}
+                ><T text={factions.city.name}/> {factions.city.suit}</th
+              >
+              <th class={`px-4 py-3 ${factions.mafia.style.text}`}
+                ><T text={factions.mafia.name}/> {factions.mafia.suit}</th
+              >
+              <th class={`px-4 py-3 ${factions.syndicate.style.text}`}
+                >
+                <T text={factions.syndicate.name}/> {factions.syndicate.suit}</th
+              >
+            </tr>
+          </thead>
+          <tbody id="example-sets-rows" class="divide-y divide-white/5">
+            {
+              exampleSets.map((set, i) => (
+                <tr class={`align-top ${i >= 7 ? "example-row--extra" : ""}`} data-search-item>
+                  <td class="example-col-players px-4 py-4 font-display text-bone">
+                    <span class="example-players-num">{set.players}</span>
+                    <T
+                      text={exampleSetsHeaders.playersUnit}
+                      class="example-players-word"
+                    />
+                  </td>
+                  <td class="example-col-stats px-4 py-4">
+                    <span class="example-stats-pill font-mono text-gold">
+                      {set.stats}
+                    </span>
+                  </td>
+                  {factionOrder.map((f) => (
+                    <td class="example-cell-faction px-4 py-4">
+                      <span class={`example-cell-label ${factions[f].style.text}`} data-search-skip>
+                        <T text={factions[f].name} /> {factions[f].suit} 
+                      </span>
+                      <ul class="space-y-1 text-bone/85">
+                        {set[f].length === 0 ? (
+                          <li class="text-muted">—</li>
+                        ) : (
+                          set[f].map((item, idx) => {
+                            const lead = poolLead(item, idx === 0);
+                            return (
+                              <li>
+                                {lead && <T text={lead} class="block text-gold" />}
+                                {itemNames(item).map((name, i) => (
+                                  <>{i > 0 && <span class="text-gold"> / </span>}<T text={name} /></>
+                                ))}
+                                {"count" in item && <span class="text-gold"> x{item.count}</span>}
+                              </li>
+                            );
+                          })
+                        )}
+                      </ul>
+                    </td>
+                  ))}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <button
+        type="button"
+        class="example-toggle"
+        aria-controls="example-sets-rows"
+        aria-expanded="false"
+      >
+        <span class="example-toggle-label" data-when="more">
+          <T text={ui.exampleSets.showMore} />
+        </span>
+        <span class="example-toggle-label" data-when="less">
+          <T text={ui.exampleSets.showLess} />
+        </span>
+        <svg
+          class="example-toggle-chevron"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M6 9l6 6 6-6"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+      </button>
+      </div>
+
+      <script>
+        // Toggle the example-sets table between its seven-row preview (≤12
+        // players) and the full range. State lives on the wrapper so the CSS
+        // drives the rows, label and chevron off one attribute.
+        document
+          .querySelectorAll<HTMLElement>(".example-sets")
+          .forEach((root) => {
+            const toggle = root.querySelector<HTMLButtonElement>(".example-toggle");
+            if (!toggle) return;
+            toggle.addEventListener("click", () => {
+              const wasExpanded = root.dataset.expanded === "true";
+              root.dataset.expanded = String(!wasExpanded);
+              toggle.setAttribute("aria-expanded", String(!wasExpanded));
+              // Collapsing from far down the list can strand the viewport below
+              // the table; pull the section heading back into view.
+              const section = root.closest("section");
+              if (wasExpanded && section && section.getBoundingClientRect().top < 0) {
+                section.scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+            });
+          });
       </script>
     </section>
   </main>

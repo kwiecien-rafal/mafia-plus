@@ -69,12 +69,17 @@ const ogImage = new URL("/og-image.png", Astro.site).href;
     <script is:inline>
       (function () {
         document.documentElement.classList.add("js");
+        var saved = null;
         try {
-          var l = localStorage.getItem("mafia-lang");
-          if (l !== "pl" && l !== "en") l = "en";
-          document.documentElement.setAttribute("data-lang", l);
-          document.documentElement.setAttribute("lang", l);
+          saved = localStorage.getItem("mafia-lang");
         } catch (e) {}
+        var browserLanguages = navigator.languages || [navigator.language];
+        var prefersPolish = browserLanguages.some(function (code) {
+          return /^pl(-|$)/i.test(code);
+        });
+        var l = saved === "pl" || saved === "en" ? saved : prefersPolish ? "pl" : "en";
+        document.documentElement.setAttribute("data-lang", l);
+        document.documentElement.setAttribute("lang", l);
       })();
     </script>
   </head>

@@ -114,7 +114,7 @@ body::after {
    legible; inline-block keeps the plate hugging the text rather than the column. */
 .heading-plate {
   display: inline-block;
-  border-radius: 0.7rem;
+  border-radius: 2px;
   padding: 0.75rem 0.75rem;
   /* Trim the line-box to cap-height/baseline so the plate's padding reads
      equal top and bottom; line-height:1 is the fallback where text-box is
@@ -360,7 +360,7 @@ body::after {
   height: 2.5rem;
   /* Keep the comfortable tap target from growing the bar past the wordmark. */
   margin-block: -0.4rem;
-  border-radius: 0.55rem;
+  border-radius: 2px;
   border: 1px solid rgb(255 255 255 / 0.12);
   color: var(--color-bone);
   cursor: pointer;
@@ -419,7 +419,7 @@ body::after {
     gap: 0.15rem;
     padding: 0.5rem;
     border: 1px solid color-mix(in srgb, var(--color-gold) 55%, transparent);
-    border-radius: 0.9rem;
+    border-radius: 2px;
     background: var(--color-ink);
     box-shadow: 0 14px 34px rgb(0 0 0 / 0.45);
     opacity: 0;
@@ -435,7 +435,7 @@ body::after {
   }
   .site-nav > a {
     padding: 0.65rem 0.7rem;
-    border-radius: 0.6rem;
+    border-radius: 2px;
     color: var(--color-bone);
   }
   .site-nav > a:hover { background: rgb(255 255 255 / 0.06); }
@@ -522,7 +522,7 @@ body::after {
   position: relative;
   display: inline-flex;
   cursor: pointer;
-  border-radius: 9999px;
+  border-radius: 2px;
   border: 1px solid rgb(255 255 255 / 0.1);
   padding: 0.25rem;
   font-size: 0.75rem;
@@ -535,7 +535,7 @@ body::after {
   position: absolute;
   inset: 0.25rem auto 0.25rem 0.25rem;
   width: calc(50% - 0.25rem);
-  border-radius: 9999px;
+  border-radius: 2px;
   background: rgb(201 162 39 / 0.2);
   transition: transform 0.3s cubic-bezier(0.4, 0.2, 0.2, 1);
 }
@@ -570,7 +570,7 @@ html.js .format-field { display: inline-flex; }
 .format-select {
   appearance: none;
   border: 1px solid rgb(255 255 255 / 0.15);
-  border-radius: 9999px;
+  border-radius: 2px;
   background: color-mix(in srgb, var(--color-ink-card) 70%, transparent);
   color: var(--color-bone);
   font-size: 0.85rem;
@@ -704,7 +704,7 @@ html.js .example-toggle {
   gap: 0.5rem;
   padding: 0.6rem 1.3rem;
   border: 1px solid color-mix(in srgb, var(--color-gold) 55%, transparent);
-  border-radius: 9999px;
+  border-radius: 2px;
   background: color-mix(in srgb, var(--color-gold) 24%, transparent);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
@@ -768,7 +768,7 @@ html.js .site-search {
   gap: 0.5rem;
   padding: 0 0.25rem 0 0.8rem;
   border: 1px solid rgb(255 255 255 / 0.12);
-  border-radius: 9999px;
+  border-radius: 2px;
   background: color-mix(in srgb, var(--color-ink-card) 82%, transparent);
   transition: border-color 0.2s;
 }
@@ -819,7 +819,7 @@ html[data-search] .search-count { display: inline; }
   align-self: stretch;
   align-items: center;
   justify-content: center;
-  border-radius: 9999px;
+  border-radius: 2px;
   color: var(--color-muted);
   cursor: pointer;
   transition: color 0.2s;
@@ -878,7 +878,7 @@ html[data-search] .search-clear { display: inline-flex; }
   margin-top: 0.9rem;
   padding: 0.9rem 1.1rem;
   border: 1px dashed rgb(255 255 255 / 0.15);
-  border-radius: 0.9rem;
+  border-radius: 2px;
   color: var(--color-muted);
   font-size: 0.95rem;
 }
@@ -980,7 +980,7 @@ html.js .edge-filter {
   gap: 0.4rem;
   padding: 0.4rem 0.9rem;
   border: 1px solid rgb(255 255 255 / 0.12);
-  border-radius: 9999px;
+  border-radius: 2px;
   background: color-mix(in srgb, var(--color-ink-card) 75%, transparent);
   color: var(--color-muted);
   font-size: 0.85rem;
@@ -1054,8 +1054,17 @@ html.js .edge-filter {
     width: 1%;
     white-space: nowrap;
   }
-  .example-players-num { font-size: 1.3rem; }
-  .example-stats-pill { font-size: 1.05rem; }
+  td.example-col-players,
+  td.example-col-stats {
+    text-align: center;
+    vertical-align: middle;
+  }
+  .example-players-num,
+  .example-stats-pill {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    line-height: 1;
+  }
 }
 
 /* Below md the five-column table can't breathe, so each configuration row
@@ -1067,7 +1076,6 @@ html.js .edge-filter {
   .example-table-wrap {
     overflow: visible;
     border: 0;
-    border-radius: 0;
     background: transparent;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -1089,7 +1097,7 @@ html.js .edge-filter {
     row-gap: 0.8rem;
     padding: 0.9rem 1rem 1.1rem;
     border: 1px solid rgb(255 255 255 / 0.1);
-    border-radius: 1rem;
+    border-radius: 2px;
     background: color-mix(in srgb, var(--color-ink-card) 82%, transparent);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
@@ -1122,7 +1130,7 @@ html.js .edge-filter {
   .example-stats-pill {
     display: inline-block;
     padding: 0.35rem 0.75rem;
-    border-radius: 9999px;
+    border-radius: 2px;
     border: 1px solid color-mix(in srgb, var(--color-gold) 40%, transparent);
     background: color-mix(in srgb, var(--color-gold) 14%, transparent);
     font-size: 1.05rem;

@@ -233,6 +233,33 @@ Podczas **Nocnej** zmiany na barze, **Barman** może upić **Mafię**. Cel **Maf
 
 *Pić do lustra nie wypada - lepiej podejść do sąsiada.*
 
+## Skrajne scenariusze
+
+- Gdy **Lekarz** kogoś leczy, a ta osoba tej samej **Nocy** została naznaczona drugi raz przez **Anioła Śmierci**, czy ta osoba zostaje wyeliminowana? - TAK.
+- Czy **Lekarz** może leczyć sam siebie? - TAK.
+- Czy **Lekarz** może leczyć tę samą osobę więcej niż jeden raz? - TAK.
+- Czy **Kolejarz** może wywieźć sam siebie? - NIE.
+- Czy **Detektyw** może sprawdzić sam siebie? - NIE.
+- Czy **Detektyw** może sprawdzić osobę wywiezioną przez **Kolejarza**? - NIE.
+- Czy **Ochroniarz** może ochraniać sam siebie? - NIE.
+- Czy **Świr** może strzelić do siebie? - TAK. *(po co? nie wiem, ale może)*
+- Czy osoba szantażowana może **zagłosować** przeciw **Szantażyście**, jeżeli **głosowanie** jest niejawne? - NIE.
+- Czy **Szantażysta** może szantażować sam siebie? - NIE.
+- Czy **Panna Lekkich Obyczajów** może **Zerowej Nocy** sprawdzić sama siebie? - NIE.
+- Gdy **Mafia** strzeli w **Nocy** w **Świętego**, który wciąż ma dwa życia, a równocześnie jest leczony przez **Lekarza**, czy **Święty** traci swoje pierwsze życie? - NIE.
+- Gdy **Mafia** strzeli w **Nocy** w **Świętego**, który wciąż ma dwa życia, a równocześnie jest chroniony przez **Ochroniarza**, co się dzieje? - **OCHRONIARZ** ZOSTAJE WYELIMINOWANY. **ŚWIĘTY** NIE TRACI ŻYCIA.
+- Gdy **Świr** strzeli w **Świętego**, który wciąż ma dwa życia, a równocześnie jest chroniony przez **Ochroniarza**, co się dzieje? - **OCHRONIARZ** ZOSTAJE WYELIMINOWANY. **ŚWIĘTY** NIE TRACI ŻYCIA.
+- Gdy **Mafia** strzeli w **Nocy** w kogoś, kto jest chroniony przez **Ochroniarza**, a **Lekarz** uleczył tej samej **Nocy** **Ochroniarza**, co się dzieje? - NIKT NIE ZOSTAJE WYELIMINOWANY.
+- Gdy **Mafia** strzela do kogoś leczonego przez **Lekarza**, kto jest równocześnie chroniony przez **Ochroniarza**, co się dzieje? - NIKT NIE ZOSTAJE WYELIMINOWANY
+- Czy **Anioł Śmierci** może naznaczać sam siebie? - TAK. *(po co? nie wiem, ale może)*
+- Ile razy **Anioł Śmierci** musi naznaczyć **Świętego**, żeby został wyeliminowany? - 4
+- Czy **Ochroniarz** ochrania przed drugim naznaczeniem **Anioła Śmierci**? - NIE.
+- Gdy **Barman** przesunie kulę **Mafii**, a kula trafi na osobę wywiezioną przez **Kolejarza**, co się dzieje? - NIKT NIE ZOSTAJE WYELIMINOWANY.
+- Czy **Ochroniarz** chroni przed wysadzeniem się w powietrze **Terrorysty**? - TAK.
+- **Prezes** oraz **Córcia Prezesa** mogą użyć swojej **umiejętności** podczas, lub „tuż po” głosowaniu. Do konkretnie którego momentu te Postacie mogą użyć swoich **umiejętności**? - DOPÓKI MISTRZ GRY NIE WYKONA WYROKU
+- Jeżeli **Terrorysta** umrze, a obok siebie ma osobę wywiezioną przez **Kolejarza**, co się dzieje? - NIKT NIE ZOSTAJE WYELIMINOWANY Z TEJ STRONY.
+- Jeżeli **Terrorysta** umrze, a obok siebie ma osobę która już jest **wyeliminowana**, co się dzieje? - ZOSTAJE WYELIMINOWANA NAJBLIŻSZA ŻYJĄCA OSOBA Z TEJ STRONY
+
 ## Przykładowe Zestawy Kart Postaci
 
 | Gracze | Statystyki | Miasto | Mafia | Syndykat |
@@ -255,30 +282,3 @@ Podczas **Nocnej** zmiany na barze, **Barman** może upić **Mafię**. Cel **Maf
 | 21 | 11-5-5 | Lekarz<br />Detektyw<br />Panna Lekkich Obyczajów<br />Świr<br />Biedna Przeklęta Piechota<br />Właściciel Sklepu z Bronią<br />Kolejarz<br />Prezes<br />Ochroniarz<br />Mieszczanin x2 | Szef Mafii<br />Szantażysta<br />Kokietka<br />Woźny<br />Mafioso | Barman<br />Anioł Śmierci<br />Terrorysta+<br />Burmistrz<br />Córcia Prezesa |
 | 22 | 12-5-5 | Lekarz<br />Detektyw<br />Panna Lekkich Obyczajów<br />Świr<br />Biedna Przeklęta Piechota<br />Właściciel Sklepu z Bronią<br />Kolejarz<br />Prezes<br />Ochroniarz<br />Mieszczanin x3 | Szef Mafii<br />Szantażysta<br />Kokietka<br />Woźny<br />Mafioso | Barman<br />Anioł Śmierci<br />Terrorysta+<br />Burmistrz<br />Córcia Prezesa |
 | 23 | 12-6-5 | Lekarz<br />Detektyw<br />Panna Lekkich Obyczajów<br />Świr<br />Biedna Przeklęta Piechota<br />Właściciel Sklepu z Bronią<br />Kolejarz<br />Prezes<br />Ochroniarz<br />Mieszczanin x3 | Szef Mafii<br />Szantażysta<br />Kokietka<br />Woźny<br />Mafioso x2 | Barman<br />Anioł Śmierci<br />Terrorysta+<br />Burmistrz<br />Córcia Prezesa |
-
-## Skrajne scenariusze
-
-- Gdy **Lekarz** kogoś leczy, a ta osoba tej samej **Nocy** została naznaczona drugi raz przez **Anioła Śmierci**, czy ta osoba zostaje wyeliminowana? - TAK.
-- Czy **Lekarz** może leczyć sam siebie? - TAK.
-- Czy **Lekarz** może leczyć tę samą osobę więcej niż jeden raz? - TAK.
-- Czy **Kolejarz** może wywieźć sam siebie? - NIE.
-- Czy **Detektyw** może sprawdzić sam siebie? - NIE.
-- Czy **Detektyw** może sprawdzić osobę wywiezioną przez **Kolejarza**? - NIE.
-- Czy **Ochroniarz** może ochraniać sam siebie? - NIE.
-- Czy **Świr** może strzelić do siebie? - TAK. *(po co? nie wiem, ale może)*
-- Czy osoba szantażowana może **zagłosować** przeciw **Szantażyście**, jeżeli **głosowanie** jest niejawne? - NIE.
-- Czy **Szantażysta** może szantażować sam siebie? - NIE.
-- Czy **Panna Lekkich Obyczajów** może **Zerowej Nocy** sprawdzić sama siebie? - NIE.
-- Gdy **Mafia** strzeli w **Nocy** w **Świętego**, który wciąż ma dwa życia, a równocześnie jest leczony przez **Lekarza**, czy **Święty** traci swoje pierwsze życie? - NIE.
-- Gdy **Mafia** strzeli w **Nocy** w **Świętego**, który wciąż ma dwa życia, a równocześnie jest chroniony przez **Ochroniarza**, co się dzieje? - **OCHRONIARZ** ZOSTAJE WYELIMINOWANY. **ŚWIĘTY** NIE TRACI ŻYCIA.
-- Gdy **Świr** strzeli w **Świętego**, który wciąż ma dwa życia, a równocześnie jest chroniony przez **Ochroniarza**, co się dzieje? - **OCHRONIARZ** ZOSTAJE WYELIMINOWANY. **ŚWIĘTY** NIE TRACI ŻYCIA.
-- Gdy **Mafia** strzeli w **Nocy** w kogoś, kto jest chroniony przez **Ochroniarza**, a **Lekarz** uleczył tej samej **Nocy** **Ochroniarza**, co się dzieje? - NIKT NIE ZOSTAJE WYELIMINOWANY.
-- Gdy **Mafia** strzela do kogoś leczonego przez **Lekarza**, kto jest równocześnie chroniony przez **Ochroniarza**, co się dzieje? - NIKT NIE ZOSTAJE WYELIMINOWANY
-- Czy **Anioł Śmierci** może naznaczać sam siebie? - TAK. *(po co? nie wiem, ale może)*
-- Ile razy **Anioł Śmierci** musi naznaczyć **Świętego**, żeby został wyeliminowany? - 4
-- Czy **Ochroniarz** ochrania przed drugim naznaczeniem **Anioła Śmierci**? - NIE.
-- Gdy **Barman** przesunie kulę **Mafii**, a kula trafi na osobę wywiezioną przez Kolejarza, co się dzieje? - NIKT NIE ZOSTAJE WYELIMINOWANY.
-- Czy **Ochroniarz** chroni przed wysadzeniem się w powietrze **Terrorysty**? - TAK.
-- **Prezes** oraz **Córcia Prezesa** mogą użyć swojej **umiejętności** podczas, lub „tuż po” głosowaniu. Do konkretnie którego momentu te Postacie mogą użyć swoich **umiejętności**? - DOPÓKI MISTRZ GRY NIE WYKONA WYROKU
-- Jeżeli **Terrorysta** umrze, a obok siebie ma osobę wywiezioną przez **Kolejarza**, co się dzieje? - NIKT NIE ZOSTAJE WYELIMINOWANY Z TEJ STRONY.
-- Jeżeli **Terrorysta** umrze, a obok siebie ma osobę która już jest **wyeliminowana**, co się dzieje? - ZOSTAJE WYELIMINOWANA NAJBLIŻSZA ŻYJĄCA OSOBA Z TEJ STRONY
