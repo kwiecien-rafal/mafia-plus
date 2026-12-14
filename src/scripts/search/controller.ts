@@ -4,7 +4,6 @@ type Lang = "pl" | "en";
 
 interface SearchItem {
   el: HTMLElement;
-  characterIds: string[];
   parts: HTMLElement[];
 }
 
@@ -12,11 +11,6 @@ interface IndexedPart {
   side: string | undefined;
   nodes: Text[];
   search: SearchText;
-}
-
-interface CharacterFilter {
-  id: string;
-  name: Record<Lang, string>;
 }
 
 const INLINE_TAGS = new Set(["STRONG", "EM", "U"]);
@@ -28,8 +22,6 @@ const input = root.querySelector<HTMLInputElement>("[data-search-input]")!;
 const toggle = root.querySelector<HTMLButtonElement>("[data-search-toggle]")!;
 const closeButton = root.querySelector<HTMLButtonElement>("[data-search-close]")!;
 const clearButton = root.querySelector<HTMLButtonElement>("[data-search-clear]")!;
-const chip = root.querySelector<HTMLButtonElement>("[data-search-chip]")!;
-const chipNames = [...chip.querySelectorAll<HTMLElement>(".search-chip-name [data-l]")];
 const count = root.querySelector<HTMLElement>("[data-search-count]")!;
 const noResults = document.querySelector<HTMLElement>("[data-search-no-results]")!;
 const noResultsQuery = noResults.querySelector<HTMLElement>("[data-search-query]")!;
@@ -38,7 +30,7 @@ const groups = [...document.querySelectorAll<HTMLElement>("[data-search-group]")
 const items: SearchItem[] = [...document.querySelectorAll<HTMLElement>("[data-search-item]")].map(
   (el) => {
     const parts = [...el.querySelectorAll<HTMLElement>("[data-search-part]")];
-    return { el, characterIds: el.dataset.chars?.split(" ") ?? [], parts: parts.length ? parts : [el] };
+    return { el, parts: parts.length ? parts : [el] };
   },
 );
 const wide = window.matchMedia("(min-width: 40rem)");
@@ -48,7 +40,6 @@ const flippedBySearch = new Set<HTMLElement>();
 
 let lang = currentLang();
 let query = "";
-let character: CharacterFilter | null = null;
 let visibleKey = items.map((_, i) => i).join();
 let wasActive = false;
 let frame = 0;
@@ -58,7 +49,7 @@ function currentLang(): Lang {
 }
 
 function isActive() {
-  return query !== "" || character !== null;
+  return query !== "";
 }
 
 function textBlockOf(node: Node): Element {
@@ -142,9 +133,7 @@ function apply() {
 
   items.forEach((item, i) => {
     const hitParts = (index?.[i] ?? []).filter((part) => part.search.text.includes(query));
-    const shown =
-      !active ||
-      ((!character || item.characterIds.includes(character.id)) && (!query || hitParts.length > 0));
+    const shown = !active || hitParts.length > 0;
     item.el.hidden = !shown;
     syncFlip(
       item.el,
@@ -172,8 +161,6 @@ function apply() {
   count.textContent = String(visible.length);
   noResults.hidden = !active || visible.length > 0;
   noResultsQuery.textContent = input.value.trim() || "…";
-  chip.hidden = !character;
-  for (const name of chipNames) name.textContent = character?.name[name.dataset.l as Lang] ?? "";
 
   const key = visible.join();
   if (key !== visibleKey) {
@@ -214,7 +201,6 @@ function settle(focusTarget: EventTarget | null = document.activeElement) {
 
 function reset() {
   query = "";
-  character = null;
   input.value = "";
   schedule();
 }
@@ -274,23 +260,14 @@ clearButton.addEventListener("click", () => {
   input.focus();
 });
 
-chip.addEventListener("click", (event) => {
-  character = null;
-  schedule();
-  if (event.detail === 0) input.focus();
-});
-
 document.addEventListener("click", (event) => {
   const link = (event.target as Element).closest<HTMLElement>("[data-edge-filter]");
-  if (!link) return;
-  event.preventDefault();
+  if (!link || !isActive()) return;
+  flippedBySearch.delete(link.closest<HTMLElement>("[data-search-item]")!);
   query = "";
   input.value = "";
-  character = {
-    id: link.dataset.edgeFilter!,
-    name: { pl: link.dataset.namePl ?? "", en: link.dataset.nameEn ?? "" },
-  };
-  schedule();
+  cancelAnimationFrame(frame);
+  apply();
 });
 
 document.addEventListener("keydown", (event) => {

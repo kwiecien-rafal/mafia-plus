@@ -2,7 +2,7 @@
 // UI strings, rule sections, ability/gesture legends, example sets, glossary and
 // edge cases — is authored under src/content and loaded here (see src/data/load.ts);
 // this module only declares the shapes and derives the exports the app consumes.
-import type { AbilityType, Bilingual } from "./characters";
+import type { AbilityType, Bilingual, Lang } from "./characters";
 import {
   loadUi,
   loadRuleSections,
@@ -63,6 +63,16 @@ export interface EdgeCase {
 }
 
 export const edgeCases: EdgeCase[] = loadEdgeCases();
+
+export function edgeCaseCountLabel(count: number): Bilingual {
+  const phrase = (lang: Lang) => {
+    const category = new Intl.PluralRules(lang).select(count);
+    const form = ui.edgeCases.cardLink[lang][category];
+    if (!form) throw new Error(`ui.yaml edgeCases.cardLink.${lang} has no "${category}" form`);
+    return form.replace("{count}", String(count));
+  };
+  return { pl: phrase("pl"), en: phrase("en") };
+}
 
 // ── Example character sets ─────────────────────────────────────
 // Each lineup slot references character ids so names stay bilingual.

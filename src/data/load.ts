@@ -202,9 +202,14 @@ export interface UiFile {
     placeholder: Bilingual;
     close: Bilingual;
     clear: Bilingual;
-    removeFilter: Bilingual;
     noResults: Bilingual;
-    edgeCasesLink: Bilingual;
+  };
+  edgeCases: {
+    cardLink: Record<Lang, Partial<Record<Intl.LDMLPluralRule, string>>>;
+    filterLabel: Bilingual;
+    all: Bilingual;
+    shownOf: Bilingual;
+    noMatches: Bilingual;
   };
   footer: Bilingual;
   notFound: { heading: Bilingual; message: Bilingual; backHome: Bilingual };

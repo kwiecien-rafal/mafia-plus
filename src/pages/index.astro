@@ -11,6 +11,7 @@ import {
   factions,
   factionOrder,
   abilityTypeLabels,
+  cardSuit,
   compareByCard,
   type Bilingual,
 } from "../data/characters";
@@ -36,6 +37,10 @@ const rosterByFaction = factionOrder.map((f) => ({
   faction: f,
   members: characters.filter((c) => c.faction === f).sort(compareByCard),
 }));
+
+const edgeCaseCharacters = rosterByFaction
+  .flatMap(({ members }) => members)
+  .filter((c) => edgeCases.some((e) => e.characters?.includes(c.id)));
 
 function nm(id: string, lang: "pl" | "en") {
   return charById.get(id)?.name[lang] ?? id;
@@ -426,9 +431,39 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
 
     <!-- ── Edge cases ───────────────────────────────────────── -->
     <section id="edge-cases" data-search-section class="py-12">
-      <h2 class="heading-plate font-display text-3xl text-bone sm:text-4xl">
-        <T text={ui.nav.edgeCases} />
-      </h2>
+      <div class="flex items-center justify-between gap-4">
+        <h2 class="heading-plate font-display text-3xl text-bone sm:text-4xl">
+          <T text={ui.nav.edgeCases} />
+        </h2>
+        <p class="edge-filter-status" data-edge-status aria-live="polite" hidden>
+          <span data-edge-shown></span> <T text={ui.edgeCases.shownOf} /> {edgeCases.length}
+        </p>
+      </div>
+
+      <div class="edge-filter" role="group" aria-labelledby="edge-filter-label" data-edge-strip>
+        <span id="edge-filter-label" class="sr-only"><T text={ui.edgeCases.filterLabel} /></span>
+        <button type="button" class="edge-chip" aria-pressed="true" data-edge-all>
+          <T text={ui.edgeCases.all} />
+        </button>
+        {
+          edgeCaseCharacters.map((c) => (
+            <button
+              type="button"
+              class="edge-chip"
+              aria-pressed="false"
+              data-edge-chip={c.id}
+              style={{ "--chip": `var(--color-${c.faction})` }}
+            >
+              <span class="edge-chip-suit" aria-hidden="true">{cardSuit(c.card)}</span>
+              <T text={c.name} />
+            </button>
+          ))
+        }
+      </div>
+
+      <p class="search-empty" data-edge-no-matches hidden>
+        <T text={ui.edgeCases.noMatches} />
+      </p>
 
       <div class="mt-4 grid gap-4 md:grid-cols-2">
         {
@@ -436,6 +471,7 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
             <div
               class="rounded-xl border border-white/10 bg-ink-card/75 p-4 backdrop-blur-md"
               data-search-item
+              data-edge-case
               data-chars={qa.characters?.join(" ")}
             >
               <p class="flex items-start gap-3 text-[0.95rem] font-medium text-bone/90">
@@ -451,6 +487,100 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
           ))
         }
       </div>
+
+      <script>
+        const section = document.getElementById("edge-cases")!;
+        const strip = section.querySelector<HTMLElement>("[data-edge-strip]")!;
+        const allChip = strip.querySelector<HTMLButtonElement>("[data-edge-all]")!;
+        const chips = [...strip.querySelectorAll<HTMLButtonElement>("[data-edge-chip]")];
+        const status = section.querySelector<HTMLElement>("[data-edge-status]")!;
+        const shownCount = status.querySelector<HTMLElement>("[data-edge-shown]")!;
+        const noMatches = section.querySelector<HTMLElement>("[data-edge-no-matches]")!;
+        const cases = [...section.querySelectorAll<HTMLElement>("[data-edge-case]")].map((el) => ({
+          el,
+          ids: el.dataset.chars?.split(" ") ?? [],
+        }));
+        const selected = new Set<string>();
+        let arrival: IntersectionObserver | null = null;
+
+        function countShown() {
+          const shown = cases.filter(
+            ({ el }) => !el.hidden && !el.hasAttribute("data-filtered-out"),
+          ).length;
+          shownCount.textContent = String(shown);
+          status.hidden = shown === cases.length;
+          noMatches.hidden = selected.size === 0 || shown > 0;
+        }
+
+        function render() {
+          const matching = cases.filter(({ ids }) => [...selected].every((id) => ids.includes(id)));
+          for (const edgeCase of cases) {
+            edgeCase.el.toggleAttribute("data-filtered-out", !matching.includes(edgeCase));
+          }
+          allChip.setAttribute("aria-pressed", String(selected.size === 0));
+          for (const chip of chips) {
+            const id = chip.dataset.edgeChip!;
+            chip.setAttribute("aria-pressed", String(selected.has(id)));
+            chip.disabled = !selected.has(id) && !matching.some(({ ids }) => ids.includes(id));
+          }
+          countShown();
+        }
+
+        function updateFade() {
+          const max = strip.scrollWidth - strip.clientWidth;
+          strip.style.setProperty("--fade-l", strip.scrollLeft > 4 ? "1.5rem" : "0px");
+          strip.style.setProperty("--fade-r", strip.scrollLeft < max - 4 ? "1.5rem" : "0px");
+        }
+
+        function pulseOnArrival(chip: HTMLElement) {
+          arrival?.disconnect();
+          arrival = new IntersectionObserver(
+            ([entry], observer) => {
+              if (!entry.isIntersecting) return;
+              observer.disconnect();
+              chip.setAttribute("data-arrived", "");
+            },
+            { rootMargin: "0px 0px -30% 0px" },
+          );
+          arrival.observe(chip);
+        }
+
+        allChip.addEventListener("click", () => {
+          selected.clear();
+          render();
+        });
+
+        for (const chip of chips) {
+          chip.addEventListener("click", () => {
+            const id = chip.dataset.edgeChip!;
+            if (!selected.delete(id)) selected.add(id);
+            render();
+          });
+        }
+
+        document.addEventListener("click", (event) => {
+          const link = (event.target as Element).closest<HTMLElement>("[data-edge-filter]");
+          if (!link) return;
+          const chip = chips.find((c) => c.dataset.edgeChip === link.dataset.edgeFilter)!;
+          const viaKeyboard = event.detail === 0;
+          selected.clear();
+          selected.add(chip.dataset.edgeChip!);
+          render();
+          pulseOnArrival(chip);
+          requestAnimationFrame(() => {
+            strip.scrollLeft = chip.offsetLeft - (strip.clientWidth - chip.offsetWidth) / 2;
+            if (viaKeyboard) chip.focus({ preventScroll: true });
+          });
+        });
+
+        strip.addEventListener("animationend", (event) => {
+          (event.target as Element).removeAttribute("data-arrived");
+        });
+        strip.addEventListener("scroll", updateFade, { passive: true });
+        window.addEventListener("resize", updateFade);
+        document.addEventListener("search-change", countShown);
+        updateFade();
+      </script>
     </section>
   </main>
 

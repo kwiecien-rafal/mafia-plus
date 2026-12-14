@@ -874,35 +874,6 @@ html[data-search] .search-clear { display: inline-flex; }
   from { opacity: 0; }
 }
 
-.search-chip {
-  display: inline-flex;
-  flex: 0 1 auto;
-  min-width: 0;
-  max-width: 50%;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.2rem 0.6rem;
-  border-radius: 9999px;
-  border: 1px solid color-mix(in srgb, var(--color-gold) 55%, transparent);
-  background: color-mix(in srgb, var(--color-gold) 20%, transparent);
-  color: var(--color-gold);
-  font-size: 0.8rem;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color 0.2s, color 0.2s;
-}
-.search-chip:hover {
-  background: color-mix(in srgb, var(--color-gold) 32%, transparent);
-  color: var(--color-bone);
-}
-.search-chip:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
-.search-chip-name {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.search-chip-x { opacity: 0.8; }
-
 .search-empty {
   margin-top: 0.9rem;
   padding: 0.9rem 1.1rem;
@@ -939,14 +910,126 @@ html[data-search] .search-clear { display: inline-flex; }
 }
 .edge-link:hover { color: var(--color-bone); text-decoration: underline; }
 .edge-link:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+.edge-link svg {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  transition: translate 0.2s ease;
+}
+@media (hover: hover) {
+  .edge-link:hover svg { translate: 0 2px; }
+}
+
+[data-filtered-out] { display: none !important; }
+
+.edge-filter-status {
+  flex: none;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.edge-filter { display: none; }
+html.js .edge-filter {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+@media (max-width: 39.99rem) {
+  html.js .edge-filter {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    margin: 0.75rem -0.25rem 0;
+    padding: 0.5rem 0.25rem;
+    --fade-l: 0px;
+    --fade-r: 0px;
+    -webkit-mask: linear-gradient(
+      90deg,
+      transparent 0,
+      #000 var(--fade-l),
+      #000 calc(100% - var(--fade-r)),
+      transparent 100%
+    );
+    mask: linear-gradient(
+      90deg,
+      transparent 0,
+      #000 var(--fade-l),
+      #000 calc(100% - var(--fade-r)),
+      transparent 100%
+    );
+  }
+  .edge-filter::-webkit-scrollbar { display: none; }
+}
+
+.edge-chip {
+  --chip: var(--color-gold);
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--color-ink-card) 75%, transparent);
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, opacity 0.2s;
+}
+.edge-chip-suit {
+  margin-left: -0.2rem;
+  color: var(--chip);
+}
+@supports (text-box: trim-both cap alphabetic) {
+  .edge-chip { padding-block: 0.6rem; }
+  .edge-chip > * { text-box: trim-both cap alphabetic; }
+}
+.edge-chip[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--chip) 70%, transparent);
+  background: color-mix(in srgb, var(--chip) 24%, transparent);
+  color: var(--color-bone);
+}
+.edge-chip:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+@media (hover: hover) {
+  .edge-chip:not(:disabled):hover {
+    border-color: color-mix(in srgb, var(--chip) 55%, transparent);
+    color: var(--color-bone);
+  }
+}
+.edge-chip:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .edge-chip[data-arrived] { animation: edge-arrive 1.1s ease-out; }
+  [data-edge-case] { transition: opacity 0.25s ease, translate 0.25s ease; }
+  @starting-style {
+    [data-edge-case] {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+  }
+}
+@keyframes edge-arrive {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-gold) 75%, transparent); }
+  100% { box-shadow: 0 0 0 0.45rem transparent; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .search-bar,
   .search-toggle,
   .search-back,
   .search-clear,
-  .search-chip,
-  .edge-link { transition: none; }
+  .edge-link,
+  .edge-link svg,
+  .edge-chip { transition: none; }
 }
 
 /* ── Example-sets layout ──────────────────────────────────────────────

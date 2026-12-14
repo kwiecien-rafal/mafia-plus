@@ -3,7 +3,7 @@ import { Image } from "astro:assets";
 import type { Character } from "../data/characters";
 import { abilityTypeLabels, cardRank, cardSuit, factions } from "../data/characters";
 import { characterArt, characterArtPosition } from "../data/characterArt";
-import { edgeCases, ui } from "../data/content";
+import { edgeCaseCountLabel, edgeCases, ui } from "../data/content";
 import T from "./T.astro";
 
 interface Props {
@@ -118,12 +118,17 @@ const artStyle = adjust
             href="#edge-cases"
             class="edge-link"
             data-edge-filter={character.id}
-            data-name-pl={character.name.pl}
-            data-name-en={character.name.en}
             data-search-skip
           >
-            <T text={ui.search.edgeCasesLink} />
-            <span>({relatedEdgeCases}) ↓</span>
+            <T text={edgeCaseCountLabel(relatedEdgeCases)} />
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M12 5v14M6 13l6 6 6-6"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"></path>
+            </svg>
           </a>
         )}
         <footer class="mt-3 flex items-center justify-between border-t border-white/10 pt-2 text-xs text-muted">
