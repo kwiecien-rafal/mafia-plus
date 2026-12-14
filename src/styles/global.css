@@ -1054,8 +1054,17 @@ html.js .edge-filter {
     width: 1%;
     white-space: nowrap;
   }
-  .example-players-num { font-size: 1.3rem; }
-  .example-stats-pill { font-size: 1.05rem; }
+  td.example-col-players,
+  td.example-col-stats {
+    text-align: center;
+    vertical-align: middle;
+  }
+  .example-players-num,
+  .example-stats-pill {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    line-height: 1;
+  }
 }
 
 /* Below md the five-column table can't breathe, so each configuration row

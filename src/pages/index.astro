@@ -60,21 +60,15 @@ const both = (fn: (lang: "pl" | "en") => string): Bilingual => ({
   en: fn("en"),
 });
 
-// Renders a lineup slot the way the source rulebook table phrases it: counts as
-// "Name x2", either-or slots joined by " / ", and a multi-pick pool on its own
-// line under a lead-in (prefixed with "+" when it follows a fixed character).
-function itemText(item: LineupItem, isFirst: boolean): Bilingual {
-  if ("count" in item) return both((l) => `${nm(item.id, l)} x${item.count}`);
-  if ("oneOf" in item)
-    return both((l) => item.oneOf.map((i) => nm(i, l)).join(" / "));
-  if ("anyOf" in item) {
-    const list = (l: "pl" | "en") =>
-      item.anyOf.map((i) => nm(i, l)).join(" / ");
-    if (item.pick === 1) return both(list);
-    const lead = exampleSetPoolPhrase[item.pick];
-    return both((l) => `${isFirst ? "" : "+"}${lead?.[l] ?? ""}\n${list(l)}`);
-  }
-  return both((l) => nm(item.id, l));
+function itemNames(item: LineupItem): Bilingual[] {
+  const ids = "oneOf" in item ? item.oneOf : "anyOf" in item ? item.anyOf : [item.id];
+  return ids.map((id) => both((l) => nm(id, l)));
+}
+
+function poolLead(item: LineupItem, isFirst: boolean): Bilingual | undefined {
+  if (!("anyOf" in item) || item.pick === 1) return undefined;
+  const lead = exampleSetPoolPhrase[item.pick];
+  return both((l) => `${isFirst ? "" : "+"}${lead?.[l] ?? ""}`);
 }
 ---
 
@@ -528,13 +522,18 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
                         {set[f].length === 0 ? (
                           <li class="text-muted">—</li>
                         ) : (
-                          set[f].map((item, idx) => (
-                            <T
-                              text={itemText(item, idx === 0)}
-                              as="li"
-                              class="whitespace-pre-line"
-                            />
-                          ))
+                          set[f].map((item, idx) => {
+                            const lead = poolLead(item, idx === 0);
+                            return (
+                              <li>
+                                {lead && <T text={lead} class="block text-gold" />}
+                                {itemNames(item).map((name, i) => (
+                                  <>{i > 0 && <span class="text-gold"> / </span>}<T text={name} /></>
+                                ))}
+                                {"count" in item && <span class="text-gold"> x{item.count}</span>}
+                              </li>
+                            );
+                          })
                         )}
                       </ul>
                     </td>
