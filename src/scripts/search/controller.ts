@@ -1,3 +1,4 @@
+import { scrollDelta } from "./reveal";
 import { buildText, findAll, normalizeQuery, type SearchText, type TextSegment } from "./text";
 
 type Lang = "pl" | "en";
@@ -14,9 +15,11 @@ interface IndexedPart {
 }
 
 const INLINE_TAGS = new Set(["STRONG", "EM", "U"]);
+const REVEAL_MARGIN = 16;
 
 const html = document.documentElement;
 const header = document.querySelector<HTMLElement>("[data-site-header]")!;
+const headerTop = header.querySelector<HTMLElement>("[data-header-top]")!;
 const root = document.querySelector<HTMLElement>("[data-site-search]")!;
 const input = root.querySelector<HTMLInputElement>("[data-search-input]")!;
 const toggle = root.querySelector<HTMLButtonElement>("[data-search-toggle]")!;
@@ -40,7 +43,8 @@ const flippedBySearch = new Set<HTMLElement>();
 
 let lang = currentLang();
 let query = "";
-let visibleKey = items.map((_, i) => i).join();
+let queryChanged = false;
+let matchedKey = items.map((_, i) => i).join();
 let wasActive = false;
 let frame = 0;
 
@@ -123,27 +127,64 @@ function instantly(scroll: () => void) {
   html.style.removeProperty("scroll-behavior");
 }
 
+function visibleArea() {
+  const visual = window.visualViewport!;
+  return {
+    top: Math.max(header.offsetHeight - headerTop.offsetHeight, visual.offsetTop) + REVEAL_MARGIN,
+    bottom: visual.offsetTop + visual.height - REVEAL_MARGIN,
+  };
+}
+
+function revealInsideBlock(block: HTMLElement, hit: Range) {
+  for (let el = hit.startContainer.parentElement; el && el !== block; el = el.parentElement) {
+    if (el.scrollHeight <= el.clientHeight) continue;
+    const box = el.getBoundingClientRect();
+    const rect = hit.getBoundingClientRect();
+    if (rect.top < box.top || rect.bottom > box.bottom) el.scrollTop += scrollDelta(box, rect, []);
+  }
+}
+
+function reveal(hit: StaticRange | undefined) {
+  let delta: number;
+  if (hit) {
+    const block = hit.startContainer.parentElement!.closest<HTMLElement>("[data-search-item]")!;
+    const range = document.createRange();
+    range.setStart(hit.startContainer, hit.startOffset);
+    range.setEnd(hit.endContainer, hit.endOffset);
+    revealInsideBlock(block, range);
+    const heading = block.closest("[data-search-section]")!.firstElementChild!;
+    const contextTops = [heading.getBoundingClientRect().top, block.getBoundingClientRect().top];
+    delta = scrollDelta(visibleArea(), range.getBoundingClientRect(), contextTops);
+  } else {
+    const section = sections.find((s) => !s.hasAttribute("data-search-empty"));
+    delta = (section?.firstElementChild ?? noResults).getBoundingClientRect().top - visibleArea().top;
+  }
+  instantly(() => window.scrollBy(0, delta));
+}
+
 function apply() {
   frame = 0;
   const active = isActive();
   const index = query ? indexFor(lang) : null;
   const anchor = wasActive && !active ? blockOnScreen() : null;
   const ranges: StaticRange[] = [];
-  const visible: number[] = [];
+  const matched: number[] = [];
+  let shownCount = 0;
 
   items.forEach((item, i) => {
     const hitParts = (index?.[i] ?? []).filter((part) => part.search.text.includes(query));
-    const shown = !active || hitParts.length > 0;
-    item.el.hidden = !shown;
+    const isMatch = !active || hitParts.length > 0;
+    item.el.hidden = !isMatch;
     syncFlip(
       item.el,
-      shown &&
+      isMatch &&
         hitParts.some((part) => part.side === "back") &&
         !hitParts.some((part) => part.side === "front"),
     );
-    if (!shown) return;
-    visible.push(i);
-    if (!highlights) return;
+    if (!isMatch) return;
+    matched.push(i);
+    if (item.el.hasAttribute("data-filtered-out")) return;
+    shownCount++;
     for (const part of hitParts) {
       for (const [from, to] of findAll(part.search.text, query)) ranges.push(rangeOf(part, from, to));
     }
@@ -158,19 +199,17 @@ function apply() {
   }
   html.toggleAttribute("data-search", active);
   if (active) header.setAttribute("data-search-open", "");
-  count.textContent = String(visible.length);
-  noResults.hidden = !active || visible.length > 0;
+  count.textContent = String(shownCount);
+  noResults.hidden = !active || matched.length > 0;
   noResultsQuery.textContent = input.value.trim() || "…";
 
-  const key = visible.join();
-  if (key !== visibleKey) {
-    visibleKey = key;
+  const key = matched.join();
+  if (key !== matchedKey) {
+    matchedKey = key;
     document.dispatchEvent(new Event("search-change"));
-    if (active) {
-      const target = sections.find((section) => !section.hasAttribute("data-search-empty")) ?? noResults;
-      instantly(() => target.scrollIntoView({ block: "start" }));
-    }
+    if (active && queryChanged) reveal(ranges[0]);
   }
+  queryChanged = false;
   if (anchor) {
     const shift = anchor.el.getBoundingClientRect().top - anchor.top;
     if (shift) instantly(() => window.scrollBy(0, shift));
@@ -227,6 +266,7 @@ input.addEventListener("focus", () => indexFor(lang));
 
 input.addEventListener("input", () => {
   query = normalizeQuery(input.value);
+  queryChanged = true;
   schedule();
 });
 
@@ -291,8 +331,8 @@ document.addEventListener(
 
 wide.addEventListener("change", () => settle());
 
-document.addEventListener("rules-relayout", () => {
-  if (query) schedule();
+document.addEventListener("edge-filter-change", () => {
+  if (isActive()) schedule();
 });
 
 new MutationObserver(() => {

@@ -276,10 +276,14 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
           ...masonry.querySelectorAll<HTMLElement>("[data-rules-card]"),
         ];
         const isWide = () => window.matchMedia("(min-width: 1024px)").matches;
+        let packedWide = false;
 
         const layout = () => {
+          const wide = isWide();
+          if (!wide && !packedWide) return;
+          packedWide = wide;
           cards.forEach((card) => card.remove());
-          if (!isWide()) {
+          if (!wide) {
             cards.forEach((card) => cols[0].appendChild(card));
             return;
           }
@@ -294,12 +298,12 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
         layout();
         document.addEventListener("search-change", layout);
         let frame: number;
+        let packedWidth = window.innerWidth;
         window.addEventListener("resize", () => {
+          if (window.innerWidth === packedWidth) return;
+          packedWidth = window.innerWidth;
           cancelAnimationFrame(frame);
-          frame = requestAnimationFrame(() => {
-            layout();
-            document.dispatchEvent(new Event("rules-relayout"));
-          });
+          frame = requestAnimationFrame(layout);
         });
       }
     </script>
@@ -524,6 +528,7 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
             chip.disabled = !selected.has(id) && !matching.some(({ ids }) => ids.includes(id));
           }
           countShown();
+          document.dispatchEvent(new Event("edge-filter-change"));
         }
 
         function updateFade() {
