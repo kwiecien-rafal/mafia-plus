@@ -133,14 +133,14 @@ sectionNav:
     label:
       pl: Zasady
       en: Rules
-  - id: setup
-    label:
-      pl: Przykładowe zestawy
-      en: Example Sets
   - id: edge-cases
     label:
       pl: Skrajne scenariusze
       en: Edge Cases
+  - id: setup
+    label:
+      pl: Przykładowe zestawy
+      en: Example Sets
 downloadsCopy:
   download:
     pl: Pobierz

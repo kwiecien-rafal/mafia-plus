@@ -169,8 +169,8 @@ export function serialize(lang: Lang): string {
   }
   sections.push(
     charactersSection(lang),
-    exampleSetsSection(lang),
     edgeCasesSection(lang),
+    exampleSetsSection(lang),
   );
   return sections.join("\n\n") + "\n";
 }

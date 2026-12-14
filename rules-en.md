@@ -233,29 +233,6 @@ During the **Night** shift behind the bar, the **Bartender** can get the **Mafia
 
 *"C'mon! Won't you drink with your neighbor?"*
 
-## Example Character Card Sets
-
-| Players | Stats | City | Mafia | Syndicate |
-| --- | --- | --- | --- | --- |
-| 6 | 4-2-0 | Doctor<br />Detective<br />Lady of the Night<br />Poor Bloody Infantry | Mafia Boss<br />Coquette | — |
-| 7 | 4-2-1 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon | Mafia Boss<br />Coquette | Bartender / Mayor / Bomber / Chairman's Daughter |
-| 8 | 5-2-1 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry / Gun Shop Owner | Blackmailing Boss<br />Coquette | Bartender / Mayor / Bomber / Chairman's Daughter |
-| 9 | 5-2-2 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry / Gun Shop Owner | Mafia Boss<br />Coquette | Two characters from this pool:<br />Bartender / Mayor / Bomber / Chairman's Daughter |
-| 10 | 5-3-2 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Saint | Mafia Boss<br />Coquette<br />Janitor | Two characters from this pool:<br />Bartender / Mayor / Bomber / Chairman's Daughter |
-| 11 | 6-3-2 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry / Gun Shop Owner<br />Railwayman / Chairman | Mafia Boss<br />Coquette<br />Janitor | Bartender<br />Angel of Death / Mayor / Bomber / Chairman's Daughter |
-| 12 | 6-3-3 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry / Gun Shop Owner<br />Railwayman / Chairman | Mafia Boss<br />Coquette<br />Janitor | Bartender<br />+Two characters from this pool:<br />Angel of Death / Mayor / Bomber / Chairman's Daughter |
-| 13 | 7-3-3 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry / Gun Shop Owner<br />Railwayman / Chairman<br />Bodyguard | Blackmailing Boss<br />Coquette<br />Janitor | Bartender<br />Angel of Death<br />Mayor / Bomber / Chairman's Daughter |
-| 14 | 7-3-4 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry / Gun Shop Owner<br />Railwayman / Chairman<br />Bodyguard | Blackmailing Boss<br />Coquette<br />Janitor | Bartender<br />Angel of Death<br />Bomber+<br />Mayor / Chairman's Daughter |
-| 15 | 8-3-4 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry / Gun Shop Owner<br />Railwayman<br />Chairman<br />Bodyguard | Blackmailing Boss<br />Coquette<br />Janitor | Bartender<br />Angel of Death<br />Bomber+<br />Mayor / Chairman's Daughter |
-| 16 | 8-4-4 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry / Gun Shop Owner<br />Railwayman<br />Chairman<br />Saint | Mafia Boss<br />Blackmailer<br />Coquette<br />Janitor | Bartender<br />Angel of Death<br />Bomber+<br />Mayor / Chairman's Daughter |
-| 17 | 9-4-4 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry / Gun Shop Owner<br />Railwayman<br />Chairman<br />Saint<br />Bodyguard | Mafia Boss<br />Blackmailer<br />Coquette<br />Janitor | Bartender<br />Angel of Death<br />Bomber+<br />Mayor / Chairman's Daughter |
-| 18 | 9-4-5 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry / Gun Shop Owner<br />Railwayman<br />Chairman<br />Saint<br />Bodyguard | Mafia Boss<br />Blackmailer<br />Coquette<br />Janitor | Bartender<br />Angel of Death<br />Bomber+<br />Mayor<br />Chairman's Daughter |
-| 19 | 10-4-5 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry<br />Gun Shop Owner<br />Railwayman<br />Chairman<br />Saint<br />Bodyguard | Mafia Boss<br />Blackmailer<br />Coquette<br />Janitor | Bartender<br />Angel of Death<br />Bomber+<br />Mayor<br />Chairman's Daughter |
-| 20 | 10-5-5 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry<br />Gun Shop Owner<br />Railwayman<br />Chairman<br />Bodyguard<br />Citizen | Mafia Boss<br />Blackmailer<br />Coquette<br />Janitor<br />Mafioso | Bartender<br />Angel of Death<br />Bomber+<br />Mayor<br />Chairman's Daughter |
-| 21 | 11-5-5 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry<br />Gun Shop Owner<br />Railwayman<br />Chairman<br />Bodyguard<br />Citizen x2 | Mafia Boss<br />Blackmailer<br />Coquette<br />Janitor<br />Mafioso | Bartender<br />Angel of Death<br />Bomber+<br />Mayor<br />Chairman's Daughter |
-| 22 | 12-5-5 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry<br />Gun Shop Owner<br />Railwayman<br />Chairman<br />Bodyguard<br />Citizen x3 | Mafia Boss<br />Blackmailer<br />Coquette<br />Janitor<br />Mafioso | Bartender<br />Angel of Death<br />Bomber+<br />Mayor<br />Chairman's Daughter |
-| 23 | 12-6-5 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry<br />Gun Shop Owner<br />Railwayman<br />Chairman<br />Bodyguard<br />Citizen x3 | Mafia Boss<br />Blackmailer<br />Coquette<br />Janitor<br />Mafioso x2 | Bartender<br />Angel of Death<br />Bomber+<br />Mayor<br />Chairman's Daughter |
-
 ## Edge Cases
 
 - When the **Doctor** heals someone, but that same **Night** the person is **marked for the second time** by the **Angel of Death**, are they eliminated? - YES.
@@ -282,3 +259,26 @@ During the **Night** shift behind the bar, the **Bartender** can get the **Mafia
 - The **Chairman** and **Chairman's Daughter** can use their **ability** during, or "right after," the vote. Up to exactly which moment can these characters use their **abilities**? - UNTIL THE GAME MASTER CARRIES OUT THE SENTENCE
 - If the **Bomber** dies and the person next to them has been shipped out by the **Railwayman**, what happens? - NO ONE IS ELIMINATED ON THAT SIDE.
 - If the **Bomber** dies and the person next to them is already **eliminated**, what happens? - THE NEAREST LIVING PERSON ON THAT SIDE IS ELIMINATED
+
+## Example Character Card Sets
+
+| Players | Stats | City | Mafia | Syndicate |
+| --- | --- | --- | --- | --- |
+| 6 | 4-2-0 | Doctor<br />Detective<br />Lady of the Night<br />Poor Bloody Infantry | Mafia Boss<br />Coquette | — |
+| 7 | 4-2-1 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon | Mafia Boss<br />Coquette | Bartender / Mayor / Bomber / Chairman's Daughter |
+| 8 | 5-2-1 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry / Gun Shop Owner | Blackmailing Boss<br />Coquette | Bartender / Mayor / Bomber / Chairman's Daughter |
+| 9 | 5-2-2 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry / Gun Shop Owner | Mafia Boss<br />Coquette | Two characters from this pool:<br />Bartender / Mayor / Bomber / Chairman's Daughter |
+| 10 | 5-3-2 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Saint | Mafia Boss<br />Coquette<br />Janitor | Two characters from this pool:<br />Bartender / Mayor / Bomber / Chairman's Daughter |
+| 11 | 6-3-2 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry / Gun Shop Owner<br />Railwayman / Chairman | Mafia Boss<br />Coquette<br />Janitor | Bartender<br />Angel of Death / Mayor / Bomber / Chairman's Daughter |
+| 12 | 6-3-3 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry / Gun Shop Owner<br />Railwayman / Chairman | Mafia Boss<br />Coquette<br />Janitor | Bartender<br />+Two characters from this pool:<br />Angel of Death / Mayor / Bomber / Chairman's Daughter |
+| 13 | 7-3-3 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry / Gun Shop Owner<br />Railwayman / Chairman<br />Bodyguard | Blackmailing Boss<br />Coquette<br />Janitor | Bartender<br />Angel of Death<br />Mayor / Bomber / Chairman's Daughter |
+| 14 | 7-3-4 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry / Gun Shop Owner<br />Railwayman / Chairman<br />Bodyguard | Blackmailing Boss<br />Coquette<br />Janitor | Bartender<br />Angel of Death<br />Bomber+<br />Mayor / Chairman's Daughter |
+| 15 | 8-3-4 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry / Gun Shop Owner<br />Railwayman<br />Chairman<br />Bodyguard | Blackmailing Boss<br />Coquette<br />Janitor | Bartender<br />Angel of Death<br />Bomber+<br />Mayor / Chairman's Daughter |
+| 16 | 8-4-4 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry / Gun Shop Owner<br />Railwayman<br />Chairman<br />Saint | Mafia Boss<br />Blackmailer<br />Coquette<br />Janitor | Bartender<br />Angel of Death<br />Bomber+<br />Mayor / Chairman's Daughter |
+| 17 | 9-4-4 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry / Gun Shop Owner<br />Railwayman<br />Chairman<br />Saint<br />Bodyguard | Mafia Boss<br />Blackmailer<br />Coquette<br />Janitor | Bartender<br />Angel of Death<br />Bomber+<br />Mayor / Chairman's Daughter |
+| 18 | 9-4-5 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry / Gun Shop Owner<br />Railwayman<br />Chairman<br />Saint<br />Bodyguard | Mafia Boss<br />Blackmailer<br />Coquette<br />Janitor | Bartender<br />Angel of Death<br />Bomber+<br />Mayor<br />Chairman's Daughter |
+| 19 | 10-4-5 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry<br />Gun Shop Owner<br />Railwayman<br />Chairman<br />Saint<br />Bodyguard | Mafia Boss<br />Blackmailer<br />Coquette<br />Janitor | Bartender<br />Angel of Death<br />Bomber+<br />Mayor<br />Chairman's Daughter |
+| 20 | 10-5-5 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry<br />Gun Shop Owner<br />Railwayman<br />Chairman<br />Bodyguard<br />Citizen | Mafia Boss<br />Blackmailer<br />Coquette<br />Janitor<br />Mafioso | Bartender<br />Angel of Death<br />Bomber+<br />Mayor<br />Chairman's Daughter |
+| 21 | 11-5-5 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry<br />Gun Shop Owner<br />Railwayman<br />Chairman<br />Bodyguard<br />Citizen x2 | Mafia Boss<br />Blackmailer<br />Coquette<br />Janitor<br />Mafioso | Bartender<br />Angel of Death<br />Bomber+<br />Mayor<br />Chairman's Daughter |
+| 22 | 12-5-5 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry<br />Gun Shop Owner<br />Railwayman<br />Chairman<br />Bodyguard<br />Citizen x3 | Mafia Boss<br />Blackmailer<br />Coquette<br />Janitor<br />Mafioso | Bartender<br />Angel of Death<br />Bomber+<br />Mayor<br />Chairman's Daughter |
+| 23 | 12-6-5 | Doctor<br />Detective<br />Lady of the Night<br />Loose Cannon<br />Poor Bloody Infantry<br />Gun Shop Owner<br />Railwayman<br />Chairman<br />Bodyguard<br />Citizen x3 | Mafia Boss<br />Blackmailer<br />Coquette<br />Janitor<br />Mafioso x2 | Bartender<br />Angel of Death<br />Bomber+<br />Mayor<br />Chairman's Daughter |
