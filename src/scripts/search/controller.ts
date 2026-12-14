@@ -166,7 +166,7 @@ function apply() {
   frame = 0;
   const active = isActive();
   const index = query ? indexFor(lang) : null;
-  const anchor = wasActive && !active ? blockOnScreen() : null;
+  const anchor = wasActive !== active ? blockOnScreen() : null;
   const ranges: StaticRange[] = [];
   const matched: number[] = [];
   let shownCount = 0;
@@ -204,13 +204,15 @@ function apply() {
   noResultsQuery.textContent = input.value.trim() || "…";
 
   const key = matched.join();
+  const revealing = active && queryChanged && key !== matchedKey;
   if (key !== matchedKey) {
     matchedKey = key;
     document.dispatchEvent(new Event("search-change"));
-    if (active && queryChanged) reveal(ranges[0]);
   }
   queryChanged = false;
-  if (anchor) {
+  if (revealing) {
+    reveal(ranges[0]);
+  } else if (anchor) {
     const shift = anchor.el.getBoundingClientRect().top - anchor.top;
     if (shift) instantly(() => window.scrollBy(0, shift));
   }

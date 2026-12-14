@@ -892,6 +892,13 @@ html[data-search] .search-clear { display: inline-flex; }
 [data-search-section][data-search-empty] { padding-block: 0; }
 [data-search-section][data-search-empty] > * { display: none; }
 
+html[data-search] .hero {
+  position: absolute;
+  visibility: hidden;
+}
+html[data-search] .banner-stage { display: none; }
+html[data-search] [data-site-header] { margin-bottom: calc(-1 * var(--tier1-h, 0px)); }
+
 ::highlight(search) {
   background-color: var(--color-gold);
   color: var(--color-ink);
