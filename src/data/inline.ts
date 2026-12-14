@@ -13,7 +13,7 @@ const HTML_ESCAPE: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&
 const LITERAL_STAR = String.fromCodePoint(0xe000);
 const LITERAL_UNDERSCORE = String.fromCodePoint(0xe001);
 
-export function inlineToHtml(source: string): string {
+export function inlineToHtml(source: string, strongClass?: (text: string) => string | undefined): string {
   const parked = source
     .replaceAll("\\*", LITERAL_STAR)
     .replaceAll("\\_", LITERAL_UNDERSCORE);
@@ -25,7 +25,10 @@ export function inlineToHtml(source: string): string {
     .replaceAll("&lt;/u&gt;", "</u>");
 
   return escaped
-    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*\*(.+?)\*\*/g, (_, text: string) => {
+      const className = strongClass?.(text);
+      return className ? `<strong class="${className}">${text}</strong>` : `<strong>${text}</strong>`;
+    })
     .replace(/\*(.+?)\*/g, "<em>$1</em>")
     .replaceAll(LITERAL_STAR, "*")
     .replaceAll(LITERAL_UNDERSCORE, "_");

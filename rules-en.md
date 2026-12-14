@@ -246,15 +246,15 @@ During the **Night** shift behind the bar, the **Bartender** can get the **Mafia
 - Can a blackmailed person **vote** against the **Blackmailer** if the **vote** is secret? - NO.
 - Can the **Blackmailer** blackmail themselves? - NO.
 - Can the **Lady of the Night** check herself on **Night Zero**? - NO.
-- When the **Mafia** shoots the **Saint** during the **Night**, while the Saint still has two lives and is being healed by the **Doctor** at the same time, does the **Saint** lose their first life? - NO.
-- When the **Mafia** shoots the **Saint** during the **Night**, while the Saint still has two lives and is being protected by the **Bodyguard** at the same time, what happens? - THE **BODYGUARD** IS ELIMINATED. THE **SAINT** LOSES NO LIFE.
+- When the **Mafia** shoots the **Saint** during the **Night**, while the **Saint** still has two lives and is being healed by the **Doctor** at the same time, does the **Saint** lose their first life? - NO.
+- When the **Mafia** shoots the **Saint** during the **Night**, while the **Saint** still has two lives and is being protected by the **Bodyguard** at the same time, what happens? - THE **BODYGUARD** IS ELIMINATED. THE **SAINT** LOSES NO LIFE.
 - When the **Loose Cannon** shoots the **Saint**, who still has two lives, while being protected by the **Bodyguard** at the same time, what happens? - THE **BODYGUARD** IS ELIMINATED. THE **SAINT** LOSES NO LIFE.
 - When the **Mafia** shoots someone during the **Night** who is protected by the **Bodyguard**, and the **Doctor** healed the **Bodyguard** that same **Night**, what happens? - NO ONE IS ELIMINATED.
 - When the **Mafia** shoots someone being healed by the **Doctor** who is at the same time protected by the **Bodyguard**, what happens? - NO ONE IS ELIMINATED
 - Can the **Angel of Death** mark themselves? - YES. *(why? no idea, but they can)*
 - How many times must the **Angel of Death** mark the **Saint** for them to be eliminated? - 4
 - Does the **Bodyguard** protect against the **Angel of Death's** second mark? - NO.
-- When the **Bartender** shifts the **Mafia's** bullet and it lands on a person shipped out by the Railwayman, what happens? - NO ONE IS ELIMINATED.
+- When the **Bartender** shifts the **Mafia's** bullet and it lands on a person shipped out by the **Railwayman**, what happens? - NO ONE IS ELIMINATED.
 - Does the **Bodyguard** protect against the **Bomber** blowing themselves up? - YES.
 - The **Chairman** and **Chairman's Daughter** can use their **ability** during, or "right after," the vote. Up to exactly which moment can these characters use their **abilities**? - UNTIL THE GAME MASTER CARRIES OUT THE SENTENCE
 - If the **Bomber** dies and the person next to them has been shipped out by the **Railwayman**, what happens? - NO ONE IS ELIMINATED ON THAT SIDE.

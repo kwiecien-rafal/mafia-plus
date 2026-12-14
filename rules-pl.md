@@ -254,7 +254,7 @@ Podczas **Nocnej** zmiany na barze, **Barman** może upić **Mafię**. Cel **Maf
 - Czy **Anioł Śmierci** może naznaczać sam siebie? - TAK. *(po co? nie wiem, ale może)*
 - Ile razy **Anioł Śmierci** musi naznaczyć **Świętego**, żeby został wyeliminowany? - 4
 - Czy **Ochroniarz** ochrania przed drugim naznaczeniem **Anioła Śmierci**? - NIE.
-- Gdy **Barman** przesunie kulę **Mafii**, a kula trafi na osobę wywiezioną przez Kolejarza, co się dzieje? - NIKT NIE ZOSTAJE WYELIMINOWANY.
+- Gdy **Barman** przesunie kulę **Mafii**, a kula trafi na osobę wywiezioną przez **Kolejarza**, co się dzieje? - NIKT NIE ZOSTAJE WYELIMINOWANY.
 - Czy **Ochroniarz** chroni przed wysadzeniem się w powietrze **Terrorysty**? - TAK.
 - **Prezes** oraz **Córcia Prezesa** mogą użyć swojej **umiejętności** podczas, lub „tuż po” głosowaniu. Do konkretnie którego momentu te Postacie mogą użyć swoich **umiejętności**? - DOPÓKI MISTRZ GRY NIE WYKONA WYROKU
 - Jeżeli **Terrorysta** umrze, a obok siebie ma osobę wywiezioną przez **Kolejarza**, co się dzieje? - NIKT NIE ZOSTAJE WYELIMINOWANY Z TEJ STRONY.

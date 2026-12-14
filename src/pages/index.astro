@@ -42,6 +42,16 @@ const edgeCaseCharacters = rosterByFaction
   .flatMap(({ members }) => members)
   .filter((c) => edgeCases.some((e) => e.characters?.includes(c.id)));
 
+const wordStems = (text: string) =>
+  text.toLowerCase().split(/\s+/).map((word) => word.slice(0, 4)).join(" ");
+
+const characterMentionClass = (ids: string[] = []) => (mention: string) => {
+  const mentioned = ids
+    .map((id) => charById.get(id)!)
+    .find((c) => [c.name.pl, c.name.en].some((name) => wordStems(name) === wordStems(mention)));
+  return mentioned && factions[mentioned.faction].style.text;
+};
+
 function nm(id: string, lang: "pl" | "en") {
   return charById.get(id)?.name[lang] ?? id;
 }
@@ -356,11 +366,11 @@ function itemText(item: LineupItem, isFirst: boolean): Bilingual {
               <p class="flex items-start gap-3 text-[0.95rem] font-medium text-bone/90">
                 <>
                   <span class="text-gold" data-search-skip>?</span>
-                  <T text={qa.q} />
+                  <T text={qa.q} strongClass={characterMentionClass(qa.characters)} />
                 </>
               </p>
               <p class="mt-3 border-t border-white/10 pt-3 text-[0.95rem] text-syndicate">
-                <T text={qa.a} />
+                <T text={qa.a} strongClass={characterMentionClass(qa.characters)} />
               </p>
             </div>
           ))
